@@ -78,3 +78,14 @@
 
 ### 18. Lua 5.1 裸 `return` 语法错、PB 坑与年月表跨年过期
 - **规避**：① Lua 5.1 块中早退必须写 `do return end`（盯 `error decode module`）；② `protoc-gen-lua` 负数 `int32` 输出 10B 64 位 varint，`lua-pbc` 省略的 `0` 与 `{}` 在入库和回包层双向补齐；③ 所有 `sign_YYYYMM` 类年月表必须加循环/默认兜底防跨年 `nil`。
+
+## PowerShell 管道里的中文传给 Python 变成问号：要同时改 `$OutputEncoding` 和控制台编码（实战 2026-11-30）
+- 现象：用 PowerShell 管道把中文 APK 名、中文标题交给 Python，收到的是 `?`；随后写文件报 `WinError 123` / `WinError 2`。
+- 原因：Windows PowerShell 5.1 里，只设 `[Console]::OutputEncoding` 不影响管道往外传的编码，管道入参仍按默认编码（`$OutputEncoding`）转换，中文在这一步就丢了。
+- 修法：`[Console]::OutputEncoding` 和 `$OutputEncoding` 两个都显式设成无 BOM 的 UTF-8；Python 端也用 UTF-8，用 `Path` 枚举拿真实的 Unicode 文件名，调子进程时用参数数组、别拼命令行字符串。
+- 怎么确认的：改完后把文件名、中文内容和原始字节都读回来比对。
+
+## PowerShell 的 `>` 重定向写出的日志是 UTF-16LE，按 UTF-8 读会失败（实战 2026-11-30）
+- 现象：工具日志用 PowerShell `>` 重定向落盘，之后脚本按 UTF-8 读，报解码错误或内容错位。
+- 原因：Windows PowerShell 5.1 的 `>` 默认生成 UTF-16LE 文本。
+- 修法：别靠重定向存日志。用 Python `subprocess` 捕获输出，再用 UTF-8 无 BOM 写文件；必须用 PowerShell 时显式指定 `-Encoding utf8`，并注意 5.1 的 utf8 会带 BOM。

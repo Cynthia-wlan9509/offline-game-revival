@@ -10,7 +10,7 @@
 
 ![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-8A2BE2)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-D97757)
-![Engines](https://img.shields.io/badge/engines-Unity%20%7C%20LayaAir%20%7C%20Cocos%20%7C%20WebGL-2ea44f)
+![Engines](https://img.shields.io/badge/engines-Unity%20%7C%20LayaAir%20%7C%20Cocos%20%7C%20AIR%20%7C%20WebGL-2ea44f)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 [![GitHub stars](https://img.shields.io/github/stars/Cynthia-wlan9509/offline-game-revival?style=flat&logo=github&label=stars&color=f5c518)](https://github.com/Cynthia-wlan9509/offline-game-revival/stargazers)
 
@@ -24,7 +24,7 @@
 
 이 모든 것은 제가 혼자 더듬어 가며 알아낸 것입니다. 시작할 때는 게임 개발을 전혀 몰랐고 튜토리얼도 하나 보지 않았습니다. 첫날부터 AI(Claude, DeepSeek, GPT-6 Astra)에게 소원을 빌었고, 원하는 대로 안 되면 다시 시켰습니다. 그래서 다른 사람들의 이야기와 겹치거나 다른 부분이 있어도 아주 자연스러운 일입니다. 여기 담긴 판단 방법, 작업 순서, 겪은 함정은 모두 제가 여러 실제 게임에서 시행착오를 거치며 얻은 것입니다.
 
-**지금까지 서버가 종료된 게임 16편**을 다뤘습니다. Unity + Lua, Unity Mono / SLua, Unity IL2CPP, HybridCLR, LayaAir, Cocos(JS / Lua / LuaJIT), Unity WebGL / H5, 네이티브 Kotlin + Live2D까지 엔진이 다양하고, 스토리·연애 게임, 카드 배틀, 선협 게임, AI 캐릭터 채팅 게임 등이 있습니다. 전체 목록은 [실제 게임으로 검증](#-실제-게임으로-검증)에 있습니다.
+**지금까지 서버가 종료되었거나 종료를 앞둔 게임 23편**을 다뤘습니다. Unity + Lua, Unity Mono / SLua / uLua, Unity IL2CPP(+ xLua / SLua), HybridCLR, LayaAir, Cocos(JS / Lua / LuaJIT), Adobe AIR, Unity WebGL / H5, 네이티브 Kotlin + Live2D까지 엔진이 다양하고, 스토리·연애 게임, 카드 배틀, 몬스터 수집 게임, 선협 게임, 스토리 퍼즐 게임, AI 캐릭터 채팅 게임 등이 있습니다. 전체 목록은 [실제 게임으로 검증](#-실제-게임으로-검증)에 있습니다.
 
 ## ✨ 구성
 
@@ -41,13 +41,13 @@
 | ⏩ **타임트래블 테스트** *(신규)* | `scripts/timewarp`는 가짜 서버를 가상 시계가 있는 샌드박스에서 실행합니다. 며칠씩 빨리 감기하고, 앱을 재시작하고, **모든 보상을 감사**합니다. 응답에는 "보석 +50"이라고 되어 있는데 세이브가 그대로라면 실패로 처리됩니다. 30일치 플레이를 1초 만에 시뮬레이션해서 각 관문이 며칠째에 열리는지 확인할 수 있습니다. 의존성 없음. |
 | 🤝 **어떤 에이전트든, 어떤 모델이든** *(신규)* | `SKILL.md` + `AGENTS.md`로 Claude Code, Codex, Cursor, Copilot, OpenCode, Gemini CLI 등에서 동작합니다. scout / worker / verifier 서브 에이전트 역할이 포함되어 있어, 비싼 모델은 판단을 맡고 저렴한 모델은 잡무를 처리합니다. 에이전트가 아예 없나요? `prompts/chat-playbook.md`를 DeepSeek / ChatGPT에 붙여 넣고, 모델이 알려 주는 명령을 실행하면 됩니다. |
 | 🚦 **착수 → 배치 → 독립 QA** *(신규)* | 며칠씩 사람 없이 돌아가는 큰 프로젝트용입니다. 처음에 2분이면 끝나는 사전 승인 시트를 받고, 이후에는 한 번에 한 배치씩 엄격한 시간 제한(탐색 2라운드 또는 진전 없이 45분 → 기록하고 다음으로)으로 진행하며, 마지막에는 별도 세션이 검수합니다. 이 세션은 개발 쪽의 "전부 통과"를 믿지 않습니다. 낙관적인 통과는 강등하고, 모든 버튼을 순회하고, 전투는 이기는 경우와 지는 경우 모두 대장과 대조하고, 트랜잭션 도중 프로세스를 강제 종료하고, 가상 시간으로 10일을 돌린 뒤, 데이터를 지우고 핫 업데이트 폴더를 비우고 네트워크를 끈 상태에서 콜드 부팅을 두 번 합니다. 사전 승인 시트, 인수인계, 진행 매트릭스, 버그 목록 템플릿이 들어 있습니다. |
-| 🧭 **엔진별 경로** *(신규)* | 아키텍처마다 한 페이지씩입니다. 스크립트 계층이 없는 Unity IL2CPP(같은 프로세스에 내장한 Python 루프백 서버), Unity Mono / ET / HybridCLR(패키지 안의 C# 서버), Cocos JS / Lua / LuaJIT + Protobuf(메모리 내 루프백, 얇은 Activity가 넘겨받음), Unity WebGL / H5 마이크로 클라이언트(H5부터 돌리고 래핑은 마지막, 원본 DLL은 전투 계산용 상주 워커). |
+| 🧭 **엔진별 경로** *(신규)* | 아키텍처마다 한 페이지씩입니다. 스크립트 계층이 없는 Unity IL2CPP(같은 프로세스에 내장한 Python 루프백 서버), Unity Mono / ET / HybridCLR(패키지 안의 C# 서버), Cocos JS / Lua / LuaJIT + Protobuf(메모리 내 루프백, 얇은 Activity가 넘겨받음), Unity WebGL / H5 마이크로 클라이언트(H5부터 돌리고 래핑은 마지막, 원본 DLL은 전투 계산용 상주 워커), Adobe AIR + AS3(단일 전송 진입점 뒤에 둔 패키지 안의 AS3 서버). |
 | 🧰 **정찰·보호 스크립트** *(신규)* | Python 표준 라이브러리만 씁니다. 읽기 전용 APK 일괄 정찰(엔진, ABI, ZIP32 한계, 패커, UnityFS 접두어, 매니페스트 차이), 단일 기기 잠금과 비ASCII 경로용 안전 푸시, 정션을 따라가지 않는 디스크 용량 퓨즈, 로그 판정기, apktool 없이 `INTERNET` 제거, 저장(무압축) 상태의 오디오를 그대로 유지하는 APK 항목 교체기, 그리고 다른 프로젝트의 에뮬레이터를 망가뜨리는 `adb kill-server`, `svc wifi disable` 같은 명령을 막는 선택형 훅. |
-| 📚 **실패 대장** | 실제로 겪은 함정 약 230 KB, 300개에 가까운 항목: 증상 → 근본 원인 → 해결 순서로 정리했습니다. 시작 시점 레이스로 인한 크래시, 조용히 화면 밖으로 밀려난 UI, 가짜 응답에 "오염"된 풀링 XHR 객체, 디스크에 쓰이지 않던 세이브…… |
+| 📚 **실패 대장** | 실제로 겪은 함정 약 310 KB, 약 440개 항목: 증상 → 근본 원인 → 해결 순서로 정리했습니다. 시작 시점 레이스로 인한 크래시, 조용히 화면 밖으로 밀려난 UI, 가짜 응답에 "오염"된 풀링 XHR 객체, 디스크에 쓰이지 않던 세이브…… |
 
 ## 🏆 실제 게임으로 검증
 
-이 플레이북은 서버가 종료된 상용 모바일 게임 16편을 되살리며 정리한 것입니다.
+이 플레이북은 서버가 종료되었거나 종료를 앞둔 상용 모바일 게임 23편을 되살리며 정리한 것입니다.
 
 - **사례 A — Unity + Lua**: 완전한 싱글플레이 추억 빌드. 실제 Android 14 기기에서 검증.
 - **사례 B — LayaAir native + JavaScript**: 서버 엔드포인트 315개를 로컬에서 재구현하고, 700개 이상의 회귀 어설션을 작성했습니다. 주요 시스템(스토리 챕터, 전투, 가챠, 펫, 데이트, 타워, 이벤트)을 모두 기기에서 직접 눌러 확인했습니다.
@@ -63,6 +63,13 @@
 - **사례 N — Cocos2d-x, Lua 스레드 2개 + 원시 TCP + protobuf**: 네트워크 계층을 메모리에서 루프백으로 처리. 음수 `int32` 값과 누락되는 기본 필드를 양방향 모두 고쳤습니다.
 - **사례 O — Cocos2d-x 2.x + LuaJIT 2.1 + 4.2 GB 확장 팩**: APK 하나에 담기엔 너무 커서(ZIP32 한계) 데이터는 APK 밖에 두고, 얇은 새 Activity가 런처를 넘겨받습니다. 원본 DEX는 건드리지 않았습니다.
 - **사례 P — Unity Mono**: 긴 패치 체인 대신 평평한 오버라이드 트리를 쓰고, 호스트에는 Mono.Cecil 앵커 패치를 적용했으며, 매니페스트에서 `INTERNET`을 그 자리에서 제거했습니다.
+- **사례 Q — Unity 2018 IL2CPP + SLua 스토리 퍼즐 게임, 서비스 종료 7주 전에 착수**: 공식 CDN이 아직 살아 있는 동안, 게임이 요청하는 대로 파일 단위로 미러링하는 로컬 CDN을 만들었습니다. `libil2cpp`를 패치해 그쪽을 보게 했고, 클라이언트가 기다리는 하트비트는 Python 로컬 서버가 보냅니다. 오프라인 콜드 스타트 → 로그인 → 오프닝 스토리 → 캐릭터 생성 → 메인 화면 → 첫 챕터까지 에뮬레이터에서 확인했습니다. 아직 진행 중입니다.
+- **사례 R — Cocos2d-x + LuaJIT, 몬스터 수집**: 메모리 내 Lua 루프백 서버, `INTERNET` 없음. 표준 기능 58개, 추적한 의존성 368개, Lua 회귀 검사 12,331건. 네트워크를 완전히 끊은 에뮬레이터에서 콜드 스타트 두 번 통과.
+- **사례 S — Cocos2d-x 3.11 + LuaJIT 2.0.3, 크리처 수집**: 전투는 원래의 C++ 그대로 두었습니다. 체크리스트 201개 항목 중 138개를 실기기에서 테스트하고 재시작 후 대조까지 했으며, 초기 버전과 최종 버전을 모두 되살렸습니다.
+- **사례 T — Adobe AIR + AS3, 몬스터 부화와 목장**: 메인 SWF를 `.app` 파일로 위장했고, 전송 진입점 한 곳을 가로채 패키지 안의 AS3 서버를 두었으며, Local Store에 원자적으로 저장하고, 네이티브 확장은 로컬 스텁으로 교체했습니다. 실기기 인수 검사를 세 차례 했습니다.
+- **사례 U — Cocos2d-x 3.6 + LuaJIT 2.0.3, 소환·수집**: 원래의 전투를 유지하고 순수 Lua 로컬 서버를 두었습니다. 138개 모듈 중 50개는 실기기에서 대조했고 82개는 호스트 테스트로 마무리했습니다.
+- **사례 V — Unity 4.6 Mono + uLua**: 원본 C# 전투(메서드 13,456개)는 손대지 않았습니다. 호스트 검사 16,048건이 모두 통과했고, 1~2장(14개 스테이지)을 ARM과 x86 에뮬레이터에서 클리어했으며, 업그레이드를 거쳐도 세이브가 이전됩니다.
+- **사례 W — Unity 2018 IL2CPP + xLua 카드 RPG**: 원래의 UI와 전투 연출을 유지하고, 패키지 안의 Lua 서버와 로컬 대장을 두었습니다. 기록 554/554건을 대조했고, 네트워크 샘플 1,264건에서 외부 연결은 0건이었습니다.
 
 또 다른 게임 하나는 반나절 만에 포기했습니다. 게임 본체를 첫 실행 후 내려받는 방식이었는데, 그 다운로드가 서버와 함께 사라졌기 때문입니다.
 
@@ -157,4 +164,4 @@ BUGGY=1 node skills/offline-game-revival/scripts/timewarp/examples/mini.test.js 
 
 [MIT](../LICENSE)
 
-<sub>Keywords: game preservation · time travel testing · multi-agent · DeepSeek · ChatGPT · Codex · shut down game · server shutdown · offline mode · APK repack · Lua · LayaAir · Unity · Cocos · IL2CPP · HybridCLR · WebGL · reverse engineering for preservation · screen recording OCR · keyframe extraction · Claude Code skill · agent skills · 타임트래블 테스트 · 멀티 에이전트 · 시간 여행 테스트 · 서비스 종료 · 서비스 종료 게임 · 오프라인화 · 게임 보존 · 모바일 게임 복구 · 화면 녹화 OCR</sub>
+<sub>Keywords: game preservation · time travel testing · multi-agent · DeepSeek · ChatGPT · Codex · shut down game · server shutdown · offline mode · APK repack · Lua · LayaAir · Unity · Cocos · IL2CPP · HybridCLR · Adobe AIR · WebGL · reverse engineering for preservation · screen recording OCR · keyframe extraction · Claude Code skill · agent skills · 타임트래블 테스트 · 멀티 에이전트 · 시간 여행 테스트 · 서비스 종료 · 서비스 종료 게임 · 오프라인화 · 게임 보존 · 모바일 게임 복구 · 화면 녹화 OCR</sub>

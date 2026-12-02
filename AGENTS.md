@@ -13,6 +13,7 @@ An Agent Skill for **game preservation**: turning a mobile game whose official s
   - `scripts/timewarp/`: time-travel test harness for fake servers (Node, zero deps). `node scripts/timewarp/examples/mini.test.js` must pass.
   - `scripts/recon_apk.py`, `device_guard.py`, `disk_budget.py`, `qa_oracle.py`, `strip_internet_axml.py`, `apk_replace.py`: read-only APK recon, single-device lock, disk-budget fuse, log oracle, `INTERNET` removal, compression-preserving entry replacement (Python standard library only).
   - `scripts/guard_hook.py`: opt-in PreToolUse hook that blocks commands which break other projects' emulators or adb sessions.
+  - `scripts/screencap_webp.py`: screenshot of the locked device (or a PNG) straight to a ~10x smaller WebP for evidence and AI review.
 - Big unattended projects: kickoff → batches → independent QA in `references/kickoff.md`, `autopilot.md`, `independent-qa.md`; per-engine routes in `references/route-*.md`; fill-in templates in `skills/offline-game-revival/templates/`.
 - Sub-agent roles: [`agents/`](agents) (scout / worker / verifier) and [`references/multi-agent.md`](skills/offline-game-revival/references/multi-agent.md).
 - No-tools chat models: [`prompts/chat-playbook.md`](prompts/chat-playbook.md).

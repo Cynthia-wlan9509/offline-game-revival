@@ -10,7 +10,7 @@
 
 ![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-8A2BE2)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-D97757)
-![Engines](https://img.shields.io/badge/engines-Unity%20%7C%20LayaAir%20%7C%20Cocos%20%7C%20WebGL-2ea44f)
+![Engines](https://img.shields.io/badge/engines-Unity%20%7C%20LayaAir%20%7C%20Cocos%20%7C%20AIR%20%7C%20WebGL-2ea44f)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 [![GitHub stars](https://img.shields.io/github/stars/Cynthia-wlan9509/offline-game-revival?style=flat&logo=github&label=stars&color=f5c518)](https://github.com/Cynthia-wlan9509/offline-game-revival/stargazers)
 
@@ -24,7 +24,7 @@
 
 这套东西全是我自己摸索出来的。我开始时对游戏开发一窍不通，一个教程都没看过，从第一天起就是在跟 AI 许愿（Claude、DeepSeek、GPT-6 Astra），做不到我想要的样子就让它返工。所以跟别人讲的有重合、有不一样的地方，都很正常。这里的判断方法、流程和踩过的坑，都来自我在多款真实游戏上的试错。
 
-**到目前为止：16 款停服游戏**，涉及 Unity + Lua、Unity Mono / SLua、Unity IL2CPP、HybridCLR、LayaAir、Cocos（JS / Lua / LuaJIT）、Unity WebGL / H5 和原生 Kotlin + Live2D 等技术路线，类型有剧情和约会游戏、卡牌对战、修仙游戏、AI 角色聊天游戏等。完整清单见[在真实游戏上验证过](#-在真实游戏上验证过)。
+**到目前为止：23 款已停服或即将停服的游戏**，涉及 Unity + Lua、Unity Mono / SLua / uLua、Unity IL2CPP（+ xLua / SLua）、HybridCLR、LayaAir、Cocos（JS / Lua / LuaJIT）、Adobe AIR、Unity WebGL / H5 和原生 Kotlin + Live2D 等技术路线，类型有剧情和约会游戏、卡牌对战、宠物收集养成、修仙游戏、剧情解谜游戏、AI 角色聊天游戏等。完整清单见[在真实游戏上验证过](#-在真实游戏上验证过)。
 
 ## ✨ 包含什么
 
@@ -42,13 +42,13 @@
 | ⏩ **时间快进测试**（新） | `scripts/timewarp` 把假服务器放进虚拟时钟沙箱：快进几天、模拟杀进程重开、**每次调用自动对账**——回包写着"获得 50 钻石"但存档没变就报错。一秒跑完 30 天游玩，看每道门槛第几天能过。零依赖。 |
 | 🤝 **任何 Agent、任何模型**（新） | 通过 `SKILL.md` + `AGENTS.md` 支持 Claude Code、Codex、Cursor、Copilot、OpenCode、Gemini CLI 等；自带 scout / worker / verifier 三种子 agent 角色，贵模型做判断、便宜模型干体力活。没有 Agent？把 `prompts/chat-playbook.md` 贴进 DeepSeek / ChatGPT，照它给的命令跑就行。 |
 | 🚦 **开工 → 批次推进 → 独立终验** *（新）* | 给要连跑好几天、没人盯着的大项目：开头让你花两分钟勾一张预授权单；之后一次只推一项，卡住两轮探针或 45 分钟就记下来换下一项；最后换一个会话来验，不信开发线自己报的"全绿"——先把虚的通过降级，再遍历所有按钮、战斗赢一次输一次都对账、领奖中途强杀、虚拟时钟跑 10 天，最后清数据、清空热更目录、断网，连续冷启动两次。预授权单、交接、进度矩阵、bug 清单都有模板。 |
-| 🧭 **按引擎分的路线** *（新）* | 每种架构一页：Unity IL2CPP 没有脚本层（同进程内嵌 Python 本地回环服）、Unity Mono / ET / HybridCLR（包内 C# 模拟服）、Cocos JS / Lua / LuaJIT + Protobuf（内存环回、薄壳 Activity 接管）、Unity WebGL / H5 微端（先 H5 跑通再封壳，原版 DLL 常驻做战斗计算）。 |
+| 🧭 **按引擎分的路线** *（新）* | 每种架构一页：Unity IL2CPP 没有脚本层（同进程内嵌 Python 本地回环服）、Unity Mono / ET / HybridCLR（包内 C# 模拟服）、Cocos JS / Lua / LuaJIT + Protobuf（内存环回、薄壳 Activity 接管）、Unity WebGL / H5 微端（先 H5 跑通再封壳，原版 DLL 常驻做战斗计算）、Adobe AIR + AS3（在统一发送入口后面做包内 AS3 模拟服）。 |
 | 🧰 **侦察和防护脚本** *（新）* | 只用 Python 标准库：一次只读侦察 APK（引擎、ABI、ZIP32 上限、加固壳、UnityFS 前缀、资源清单差集）；单设备锁和中文路径安全推送；不顺着目录链接删东西的磁盘熔断；日志裁判；不用 apktool 去掉 `INTERNET` 权限；换 APK 条目时保持音频不压缩；可选的工具钩子，拦住 `adb kill-server`、`svc wifi disable` 这类会打断别的项目模拟器的命令。 |
-| 📚 **失败账本** | 约 230 KB、近 300 条真实踩坑记录：现象 → 根因 → 修法。启动竞态崩溃、被悄悄挪到屏幕外的 UI、被假回包"毒化"的复用 XHR、从没落盘的存档…… |
+| 📚 **失败账本** | 约 310 KB、约 440 条真实踩坑记录：现象 → 根因 → 修法。启动竞态崩溃、被悄悄挪到屏幕外的 UI、被假回包"毒化"的复用 XHR、从没落盘的存档…… |
 
 ## 🏆 在真实游戏上验证过
 
-这套方法提炼自 16 款已停服商业手游的完整复活：
+这套方法提炼自 23 款已停服（或即将停服）商业手游的复活：
 
 - **案例 A —— Unity + Lua**：完整单机纪念版，在 Android 14 真机上验收。
 - **案例 B —— LayaAir 原生 + JavaScript**：本地重写 315 个服务端接口，700+ 条回归断言，主线、战斗、抽卡、宠物、约会、爬塔、活动等主要系统逐项真机点通。
@@ -64,6 +64,13 @@
 - **案例 N —— Cocos2d-x，两条 Lua 线程 + 原始 TCP + protobuf**：网络层在内存里回环；负的 `int32` 值和被丢掉的默认字段，两个方向都修好了。
 - **案例 O —— Cocos2d-x 2.x + LuaJIT 2.1 + 4.2 GB 扩展包**：一个 APK 装不下（ZIP32 的限制），所以数据放在包外；一个很薄的新 Activity 接管启动入口，原来的 DEX 一点没动。
 - **案例 P —— Unity Mono**：不用一长串补丁链，改用一棵扁平的覆盖目录树；在宿主上用 Mono.Cecil 打锚点补丁，直接在原清单里去掉 `INTERNET`。
+- **案例 Q —— Unity 2018 IL2CPP + SLua 剧情解谜游戏，关服前 7 周开工**：趁官方 CDN 还在，本地 CDN 按游戏实际请求逐个文件镜像下来；改 `libil2cpp` 让客户端指向它，Python 本地服按原版主动发心跳。模拟器上实测：断网冷启 → 登录 → 开场剧情 → 建角 → 主界面 → 第一章。还在做。
+- **案例 R —— Cocos2d-x + LuaJIT，数码怪兽收集养成**：包内 Lua 内存环回服，零 `INTERNET`；58 项标准功能、368 条真依赖、12,331 项 Lua 回归；彻底断网的模拟器上连续两次冷启通过。
+- **案例 S —— Cocos2d-x 3.11 + LuaJIT 2.0.3，宠物收集养成**，战斗保留原版 C++：201 项清单里 138 项真机实测并重启对账；早期版本和终版都复活了。
+- **案例 T —— Adobe AIR + AS3，魔物孵化与牧场**：主 SWF 伪装成 `.app` 文件；在统一发送入口截获，包内 AS3 模拟服，Local Store 原子存档，原生扩展换成本地门面；三轮真机验收。
+- **案例 U —— Cocos2d-x 3.6 + LuaJIT 2.0.3，召唤收集养成**：保留原版战斗，纯 Lua 本地服；138 个模块里 50 个真机对账、82 个宿主测试闭环。
+- **案例 V —— Unity 4.6 Mono + uLua**：原版 C# 战斗（13,456 个方法）一行不改；宿主 16,048 项全绿，ARM 和 x86 模拟器上打通第 1–2 章共 14 关，升级时存档迁移。
+- **案例 W —— Unity 2018 IL2CPP + xLua 卡牌 RPG**：保留原界面和战斗演出，包内 Lua 模拟服 + 本地账本；554/554 条记录对账，1,264 次网络采样零外连。
 
 还有一款半天就停了：游戏本体是进游戏后才下载的，服务器一关就没了。
 

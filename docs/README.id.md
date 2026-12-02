@@ -10,7 +10,7 @@
 
 ![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-8A2BE2)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-D97757)
-![Engines](https://img.shields.io/badge/engines-Unity%20%7C%20LayaAir%20%7C%20Cocos%20%7C%20WebGL-2ea44f)
+![Engines](https://img.shields.io/badge/engines-Unity%20%7C%20LayaAir%20%7C%20Cocos%20%7C%20AIR%20%7C%20WebGL-2ea44f)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 [![GitHub stars](https://img.shields.io/github/stars/Cynthia-wlan9509/offline-game-revival?style=flat&logo=github&label=stars&color=f5c518)](https://github.com/Cynthia-wlan9509/offline-game-revival/stargazers)
 
@@ -24,7 +24,7 @@ Setiap tahun, ratusan game mobile ditutup. APK-nya masih ada di ponsel para pema
 
 Semua ini saya temukan sendiri. Awalnya saya sama sekali tidak paham pengembangan game dan tidak pernah membaca satu tutorial pun; sejak hari pertama saya hanya meminta ke AI (Claude, DeepSeek, GPT-6 Astra) dan menyuruhnya mengulang kalau hasilnya belum sesuai keinginan saya. Jadi wajar saja kalau ada bagian yang sama atau berbeda dengan penjelasan orang lain. Cara menilai, alur kerja, dan jebakan yang ditulis di sini semuanya berasal dari coba-coba saya sendiri pada beberapa game sungguhan.
 
-**Sampai sekarang: 16 game yang servernya sudah ditutup**, di atas Unity + Lua, Unity Mono / SLua, Unity IL2CPP, HybridCLR, LayaAir, Cocos (JS / Lua / LuaJIT), Unity WebGL / H5, dan Kotlin native + Live2D — game cerita dan kencan, game kartu, satu game xianxia, satu game chat dengan karakter AI, dan lainnya. Daftar lengkapnya ada di [Terbukti pada game sungguhan](#-terbukti-pada-game-sungguhan).
+**Sampai sekarang: 23 game**, yang servernya sudah atau akan segera ditutup, di atas Unity + Lua, Unity Mono / SLua / uLua, Unity IL2CPP (+ xLua / SLua), HybridCLR, LayaAir, Cocos (JS / Lua / LuaJIT), Adobe AIR, Unity WebGL / H5, dan Kotlin native + Live2D — game cerita dan kencan, game kartu, game koleksi monster, satu game xianxia, satu game teka-teki cerita, satu game chat dengan karakter AI, dan lainnya. Daftar lengkapnya ada di [Terbukti pada game sungguhan](#-terbukti-pada-game-sungguhan).
 
 ## ✨ Isinya
 
@@ -41,13 +41,13 @@ Semua ini saya temukan sendiri. Awalnya saya sama sekali tidak paham pengembanga
 | ⏩ **Uji perjalanan waktu** *(baru)* | `scripts/timewarp` menjalankan server palsu Anda di sandbox dengan jam virtual: percepat beberapa hari, restart aplikasi, dan **audit setiap hadiah** — jika respons bilang "+50 gem" tetapi save tidak berubah, tes gagal. Simulasikan 30 hari bermain dalam satu detik dan lihat di hari ke berapa tiap gerbang bisa dilewati. Nol dependensi. |
 | 🤝 **Agen apa pun, model apa pun** *(baru)* | Bekerja dengan Claude Code, Codex, Cursor, Copilot, OpenCode, Gemini CLI… lewat `SKILL.md` + `AGENTS.md`. Dilengkapi peran sub-agen (scout / worker / verifier) agar model mahal yang mengambil keputusan dan model murah yang mengerjakan pekerjaan kasarnya. Tidak punya agen sama sekali? Tempel `prompts/chat-playbook.md` ke DeepSeek / ChatGPT lalu jalankan perintah yang diberikannya. |
 | 🚦 **Kickoff → batch → QA independen** *(baru)* | Untuk proyek besar yang berjalan berhari-hari tanpa diawasi: lembar pra-otorisasi dua menit di awal, lalu satu batch dalam satu waktu dengan batas waktu ketat (dua putaran probe atau 45 menit tanpa kemajuan → catat lalu lanjut), dan pemeriksaan akhir oleh sesi terpisah yang tidak percaya pada "semua hijau" dari jalur pengembangan: hasil lulus yang terlalu optimistis diturunkan, setiap tombol ditelusuri, pertempuran dimenangkan *dan* dikalahkan lalu dicocokkan dengan catatan, proses dimatikan paksa di tengah transaksi, 10 hari virtual, lalu data bersih + folder hot-update kosong + jaringan mati, boot dingin dua kali. Template untuk lembar pra-otorisasi, serah terima, matriks progres, dan daftar bug sudah disertakan. |
-| 🧭 **Jalur per engine** *(baru)* | Satu halaman per arsitektur: Unity IL2CPP tanpa lapisan skrip (server Python loopback tertanam di proses yang sama), Unity Mono / ET / HybridCLR (server C# di dalam paket), Cocos JS / Lua / LuaJIT + Protobuf (loopback di memori, Activity tipis yang mengambil alih), Unity WebGL / klien mikro H5 (H5 dulu, bungkus terakhir, DLL asli sebagai worker pertempuran yang terus berjalan). |
+| 🧭 **Jalur per engine** *(baru)* | Satu halaman per arsitektur: Unity IL2CPP tanpa lapisan skrip (server Python loopback tertanam di proses yang sama), Unity Mono / ET / HybridCLR (server C# di dalam paket), Cocos JS / Lua / LuaJIT + Protobuf (loopback di memori, Activity tipis yang mengambil alih), Unity WebGL / klien mikro H5 (H5 dulu, bungkus terakhir, DLL asli sebagai worker pertempuran yang terus berjalan), Adobe AIR + AS3 (server AS3 di dalam paket, di balik satu-satunya pintu masuk pengiriman). |
 | 🧰 **Skrip recon & pengaman** *(baru)* | Hanya memakai pustaka standar Python: recon APK sekali jalan yang hanya membaca (engine, ABI, batas ZIP32, packer, prefiks UnityFS, selisih manifest), kunci satu perangkat dengan push aman untuk path non-ASCII, sekring anggaran disk yang tidak mengikuti junction, log oracle, penghapusan `INTERNET` tanpa apktool, pengganti entri APK yang menjaga audio tetap tidak terkompresi, dan hook opsional yang memblokir `adb kill-server`, `svc wifi disable`, serta perintah lain yang merusak emulator proyek lain. |
-| 📚 **Catatan kegagalan** | Sekitar 230 KB dan hampir 300 entri jebakan nyata: gejala → akar masalah → solusi. Crash akibat race saat startup, UI yang diam-diam bergeser ke luar layar, objek XHR dari pool yang "teracuni" respons palsu, save yang tidak pernah tertulis ke disk… |
+| 📚 **Catatan kegagalan** | Sekitar 310 KB dan sekitar 440 entri jebakan nyata: gejala → akar masalah → solusi. Crash akibat race saat startup, UI yang diam-diam bergeser ke luar layar, objek XHR dari pool yang "teracuni" respons palsu, save yang tidak pernah tertulis ke disk… |
 
 ## 🏆 Terbukti pada game sungguhan
 
-Panduan ini disarikan dari proses menghidupkan kembali 16 game mobile komersial yang servernya ditutup:
+Panduan ini disarikan dari proses menghidupkan kembali 23 game mobile komersial yang servernya ditutup (atau akan segera ditutup):
 
 - **Kasus A — Unity + Lua**: build kenangan single-player yang lengkap, diverifikasi di ponsel Android 14 fisik.
 - **Kasus B — LayaAir native + JavaScript**: 315 endpoint server diimplementasikan ulang secara lokal, 700+ assertion regresi, dan semua sistem utama (bab cerita, pertarungan, gacha, pet, dating, tower, event) dicoba satu per satu langsung di perangkat.
@@ -63,6 +63,13 @@ Panduan ini disarikan dari proses menghidupkan kembali 16 game mobile komersial 
 - **Kasus N — Cocos2d-x, dua thread Lua + TCP mentah + protobuf**: lapisan jaringan di-loopback di memori; nilai `int32` negatif dan field default yang hilang diperbaiki di kedua arah.
 - **Kasus O — Cocos2d-x 2.x + LuaJIT 2.1 + paket ekspansi 4.2 GB**: terlalu besar untuk satu APK (batas ZIP32), jadi datanya disimpan di luar; Activity baru yang tipis mengambil alih launcher tanpa menyentuh DEX asli.
 - **Kasus P — Unity Mono**: pohon override yang datar, bukan rantai patch panjang, patch jangkar Mono.Cecil pada host, dan `INTERNET` dihapus langsung dari manifest.
+- **Kasus Q — Unity 2018 IL2CPP + SLua, game teka-teki cerita, dikerjakan tujuh minggu sebelum penutupan**: selagi CDN resmi masih hidup, sebuah CDN lokal menyalinnya file demi file sesuai permintaan game; `libil2cpp` di-patch agar menunjuk ke sana, dan server lokal Python mengirim heartbeat yang ditunggu klien. Cold start offline → login → cerita pembuka → pembuatan karakter → layar utama → bab pertama, diverifikasi di emulator. Masih berjalan.
+- **Kasus R — Cocos2d-x + LuaJIT, koleksi monster**: server loopback Lua di memori, nol `INTERNET`; 58 fitur standar, 368 dependensi yang dilacak, 12,331 pemeriksaan regresi Lua; dua kali cold start di emulator yang jaringannya diputus total lolos.
+- **Kasus S — Cocos2d-x 3.11 + LuaJIT 2.0.3, koleksi makhluk**: pertempuran dibiarkan di C++ aslinya: 201 butir daftar periksa, 138 diuji di perangkat dengan rekonsiliasi setelah restart; versi awal dan versi akhir sama-sama dihidupkan kembali.
+- **Kasus T — Adobe AIR + AS3, penetasan monster dan peternakan**: SWF utama disamarkan sebagai file `.app`; satu pintu masuk pengiriman dicegat, server AS3 di dalam paket, save atomik di Local Store, ekstensi native diganti stub lokal; tiga putaran akseptasi di perangkat.
+- **Kasus U — Cocos2d-x 3.6 + LuaJIT 2.0.3, summon dan koleksi**: pertempuran asli dipertahankan, dengan server lokal Lua murni; dari 138 modul, 50 direkonsiliasi di perangkat dan 82 dituntaskan lewat tes di host.
+- **Kasus V — Unity 4.6 Mono + uLua**: pertempuran C# asli (13,456 metode) tidak disentuh; 16,048 pemeriksaan di host hijau, bab 1–2 (14 stage) tamat di emulator ARM dan x86, save dimigrasikan saat upgrade.
+- **Kasus W — Unity 2018 IL2CPP + xLua, RPG kartu**: UI dan efek pertempuran asli dipertahankan, dengan server Lua di dalam paket dan buku besar lokal; 554/554 rekaman direkonsiliasi, nol koneksi keluar dalam 1,264 sampel jaringan.
 
 Satu game lagi dihentikan setelah setengah hari: game intinya baru diunduh setelah pertama kali dibuka, dan unduhan itu ikut hilang bersama servernya.
 
@@ -157,4 +164,4 @@ Cara ikut berkontribusi (issue, pull request, menjadi maintainer): lihat [CONTRI
 
 [MIT](../LICENSE)
 
-<sub>Keywords: game preservation · time travel testing · multi-agent · DeepSeek · ChatGPT · Codex · shut down game · server shutdown · offline mode · APK repack · Lua · LayaAir · Unity · Cocos · IL2CPP · HybridCLR · WebGL · reverse engineering for preservation · screen recording OCR · keyframe extraction · Claude Code skill · agent skills · uji perjalanan waktu · multi-agen · banyak agen AI · game server ditutup · game offline · game mobile mati · pelestarian game · main game tanpa server · game tutup server</sub>
+<sub>Keywords: game preservation · time travel testing · multi-agent · DeepSeek · ChatGPT · Codex · shut down game · server shutdown · offline mode · APK repack · Lua · LayaAir · Unity · Cocos · IL2CPP · HybridCLR · Adobe AIR · WebGL · reverse engineering for preservation · screen recording OCR · keyframe extraction · Claude Code skill · agent skills · uji perjalanan waktu · multi-agen · banyak agen AI · game server ditutup · game offline · game mobile mati · pelestarian game · main game tanpa server · game tutup server</sub>

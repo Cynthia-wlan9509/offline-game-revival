@@ -10,7 +10,7 @@
 
 ![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-8A2BE2)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-D97757)
-![Engines](https://img.shields.io/badge/engines-Unity%20%7C%20LayaAir%20%7C%20Cocos%20%7C%20WebGL-2ea44f)
+![Engines](https://img.shields.io/badge/engines-Unity%20%7C%20LayaAir%20%7C%20Cocos%20%7C%20AIR%20%7C%20WebGL-2ea44f)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 [![GitHub stars](https://img.shields.io/github/stars/Cynthia-wlan9509/offline-game-revival?style=flat&logo=github&label=stars&color=f5c518)](https://github.com/Cynthia-wlan9509/offline-game-revival/stargazers)
 
@@ -24,7 +24,7 @@ Jedes Jahr werden Hunderte Mobile Games eingestellt. Die APK liegt weiter auf de
 
 All das habe ich mir selbst erarbeitet. Am Anfang hatte ich von Spieleentwicklung keine Ahnung, und ich habe kein einziges Tutorial gelesen: Vom ersten Tag an habe ich der KI (Claude, DeepSeek, GPT-6 Astra) einfach Wünsche genannt und sie nachbessern lassen, wenn das Ergebnis nicht so war, wie ich es wollte. Dass sich manches mit dem deckt, was andere sagen, und manches nicht, ist also ganz normal. Die Entscheidungskriterien, der Ablauf und die Stolperfallen hier stammen alle aus meinem eigenen Ausprobieren an mehreren echten Spielen.
 
-**Bisher: 16 abgeschaltete Spiele** auf Unity + Lua, Unity Mono / SLua, Unity IL2CPP, HybridCLR, LayaAir, Cocos (JS / Lua / LuaJIT), Unity WebGL / H5 und nativem Kotlin + Live2D – Story- und Dating-Spiele, Kartenkämpfer, ein Xianxia-Spiel, ein KI-Charakter-Chat-Spiel und mehr. Die vollständige Liste steht unter [An echten Spielen bewährt](#-an-echten-spielen-bewährt).
+**Bisher: 23 Spiele**, abgeschaltet oder kurz vor der Abschaltung, auf Unity + Lua, Unity Mono / SLua / uLua, Unity IL2CPP (+ xLua / SLua), HybridCLR, LayaAir, Cocos (JS / Lua / LuaJIT), Adobe AIR, Unity WebGL / H5 und nativem Kotlin + Live2D – Story- und Dating-Spiele, Kartenkämpfer, Monstersammel-Spiele, ein Xianxia-Spiel, ein Story-Rätselspiel, ein KI-Charakter-Chat-Spiel und mehr. Die vollständige Liste steht unter [An echten Spielen bewährt](#-an-echten-spielen-bewährt).
 
 ## ✨ Was drinsteckt
 
@@ -41,13 +41,13 @@ All das habe ich mir selbst erarbeitet. Am Anfang hatte ich von Spieleentwicklun
 | ⏩ **Zeitreise-Tests** *(neu)* | `scripts/timewarp` lässt deinen Fake-Server in einer Sandbox mit virtueller Uhr laufen: Tage vorspulen, die App neu starten und **jede Belohnung prüfen** – steht in der Antwort „+50 Edelsteine", der Spielstand hat sich aber nicht geändert, schlägt der Test fehl. Simuliere 30 Spieltage in einer Sekunde und sieh, an welchem Tag jede Hürde erreichbar wird. Null Abhängigkeiten. |
 | 🤝 **Jeder Agent, jedes Modell** *(neu)* | Funktioniert mit Claude Code, Codex, Cursor, Copilot, OpenCode, Gemini CLI … über `SKILL.md` + `AGENTS.md`. Mit Sub-Agent-Rollen (scout / worker / verifier): Ein teures Modell trifft die Entscheidungen, günstige erledigen die Fleißarbeit. Gar kein Agent? Füge `prompts/chat-playbook.md` in DeepSeek / ChatGPT ein und führe die Befehle aus, die es dir gibt. |
 | 🚦 **Kickoff → Batches → unabhängige QA** *(neu)* | Für große Projekte, die tagelang unbeaufsichtigt laufen: vorab ein Freigabeblatt, das zwei Minuten dauert, danach immer nur ein Batch mit harten Zeitlimits (zwei Probe-Runden oder 45 Minuten ohne Fortschritt → protokollieren und weiter) und zum Schluss eine Abnahme durch eine separate Sitzung, die dem „Alles grün“ der Entwicklungslinie nicht traut: optimistische Passes werden herabgestuft, jeder Button wird durchgeklickt, Kämpfe werden gewonnen *und* verloren und gegen das Logbuch abgeglichen, Prozess mitten in der Transaktion beenden, 10 virtuelle Tage, dann saubere Daten + leerer Hot-Update-Ordner + Netzwerk aus, zweimal kalt starten. Vorlagen für Freigabeblatt, Übergabe, Fortschrittsmatrix und Bug-Liste liegen bei. |
-| 🧭 **Engine-Routen** *(neu)* | Eine Seite pro Architektur: Unity IL2CPP ohne Skriptebene (eingebetteter Python-Loopback-Server im selben Prozess), Unity Mono / ET / HybridCLR (C#-Server im Paket), Cocos JS / Lua / LuaJIT + Protobuf (Loopback im Speicher, Übernahme durch eine schlanke Activity), Unity WebGL / H5-Mikro-Clients (erst H5, Hülle zuletzt, Original-DLL als dauerhafter Kampf-Worker). |
+| 🧭 **Engine-Routen** *(neu)* | Eine Seite pro Architektur: Unity IL2CPP ohne Skriptebene (eingebetteter Python-Loopback-Server im selben Prozess), Unity Mono / ET / HybridCLR (C#-Server im Paket), Cocos JS / Lua / LuaJIT + Protobuf (Loopback im Speicher, Übernahme durch eine schlanke Activity), Unity WebGL / H5-Mikro-Clients (erst H5, Hülle zuletzt, Original-DLL als dauerhafter Kampf-Worker), Adobe AIR + AS3 (AS3-Server im Paket hinter dem einzigen Sendeeinstiegspunkt). |
 | 🧰 **Recon- & Schutzskripte** *(neu)* | Nur Python-Standardbibliothek: einmalige, schreibgeschützte APK-Recon (Engine, ABI, ZIP32-Grenzen, Packer, UnityFS-Präfixe, Manifest-Diff), eine Ein-Geräte-Sperre mit sicherem Push bei Nicht-ASCII-Pfaden, eine Speicherplatz-Sicherung, die Junctions nicht folgt, ein Log-Orakel, `INTERNET` entfernen ohne apktool, ein APK-Eintrags-Ersetzer, der gespeicherte Audiodateien unkomprimiert lässt, und ein optionaler Hook, der `adb kill-server`, `svc wifi disable` und andere Befehle blockiert, die die Emulatoren anderer Projekte stören. |
-| 📚 **Fehler-Logbuch** | Rund 230 KB und knapp 300 Einträge echter Stolperfallen: Symptom → Ursache → Lösung. Abstürze durch Race Conditions beim Start, UI, die unbemerkt aus dem Bild gerutscht ist, gepoolte XHR-Objekte, die von Fake-Antworten „vergiftet" wurden, Spielstände, die nie auf der Platte landen … |
+| 📚 **Fehler-Logbuch** | Rund 310 KB und etwa 440 Einträge echter Stolperfallen: Symptom → Ursache → Lösung. Abstürze durch Race Conditions beim Start, UI, die unbemerkt aus dem Bild gerutscht ist, gepoolte XHR-Objekte, die von Fake-Antworten „vergiftet" wurden, Spielstände, die nie auf der Platte landen … |
 
 ## 🏆 An echten Spielen bewährt
 
-Das Playbook entstand aus der Wiederbelebung von 16 kommerziellen Mobile Games, deren Server abgeschaltet wurden:
+Das Playbook entstand aus der Wiederbelebung von 23 kommerziellen Mobile Games, deren Server abgeschaltet wurden (oder kurz davor standen):
 
 - **Fall A – Unity + Lua**: vollständige Singleplayer-Gedenkversion, verifiziert auf einem physischen Android-14-Smartphone.
 - **Fall B – LayaAir native + JavaScript**: 315 Server-Endpunkte lokal nachgebaut, über 700 Regressions-Assertions, alle wichtigen Systeme (Story-Kapitel, Kämpfe, Gacha, Haustiere, Dating, Turm, Events) auf einem Gerät durchgeklickt.
@@ -63,6 +63,13 @@ Das Playbook entstand aus der Wiederbelebung von 16 kommerziellen Mobile Games, 
 - **Fall N – Cocos2d-x, zwei Lua-Threads + rohes TCP + Protobuf**: Die Netzwerkschicht läuft im Speicher als Loopback; negative `int32`-Werte und weggelassene Standardfelder sind in beide Richtungen behoben.
 - **Fall O – Cocos2d-x 2.x + LuaJIT 2.1 + ein Erweiterungspaket mit 4.2 GB**: Zu groß für eine einzige APK (ZIP32-Grenzen), deshalb liegen die Daten außerhalb; eine schlanke neue Activity übernimmt den Launcher, ohne die originale DEX anzufassen.
 - **Fall P – Unity Mono**: Ein flacher Override-Baum statt einer langen Patch-Kette, Mono.Cecil-Anker-Patches auf dem Host und `INTERNET` direkt im Manifest entfernt.
+- **Fall Q – Unity 2018 IL2CPP + SLua, Story-Rätselspiel, sieben Wochen vor der Abschaltung gestartet**: Solange das offizielle CDN noch lief, spiegelte ein lokales CDN es Datei für Datei, so wie das Spiel sie anforderte; `libil2cpp` wurde so gepatcht, dass es darauf zeigt, und ein lokaler Python-Server sendet die Heartbeats, auf die der Client wartet. Offline-Kaltstart → Login → Eröffnungsgeschichte → Charaktererstellung → Hauptbildschirm → erstes Kapitel, auf einem Emulator verifiziert. Noch in Arbeit.
+- **Fall R – Cocos2d-x + LuaJIT, Monstersammeln**: Ein Lua-Loopback-Server im Speicher, null `INTERNET`; 58 Standardfunktionen, 368 nachverfolgte Abhängigkeiten, 12,331 Lua-Regressionsprüfungen; zwei Kaltstarts auf einem komplett vom Netz getrennten Emulator bestanden.
+- **Fall S – Cocos2d-x 3.11 + LuaJIT 2.0.3, Kreaturensammeln**: Die Kämpfe blieben im originalen C++: 201 Checklistenpunkte, 138 davon auf einem Gerät getestet, mit Abgleich nach Neustart; eine frühe und die finale Version wurden beide wiederbelebt.
+- **Fall T – Adobe AIR + AS3, Monsterzucht und Ranch**: Die Haupt-SWF wurde als `.app`-Datei getarnt; ein einziger Sendeeinstiegspunkt abgefangen, ein AS3-Server im Paket, atomare Spielstände im Local Store, native Erweiterungen durch lokale Stubs ersetzt; drei Runden Geräteabnahme.
+- **Fall U – Cocos2d-x 3.6 + LuaJIT 2.0.3, Beschwören und Sammeln**: Die Original-Kämpfe blieben erhalten, dazu ein reiner Lua-Lokalserver; von 138 Modulen wurden 50 auf einem Gerät abgeglichen und 82 in Host-Tests abgeschlossen.
+- **Fall V – Unity 4.6 Mono + uLua**: Der originale C#-Kampf (13,456 Methoden) blieb unangetastet; 16,048 Host-Prüfungen grün, Kapitel 1–2 (14 Stages) auf ARM- und x86-Emulatoren durchgespielt, Spielstände über ein Upgrade hinweg migriert.
+- **Fall W – Unity 2018 IL2CPP + xLua, Karten-RPG**: Originale UI und Kampfeffekte blieben erhalten, dazu ein Lua-Server im Paket und ein lokales Logbuch; 554/554 Datensätze abgeglichen, null ausgehende Verbindungen in 1,264 Netzwerkproben.
 
 Ein weiteres Spiel wurde nach einem halben Tag aufgegeben: Das eigentliche Spiel wurde erst nach dem ersten Start heruntergeladen, und dieser Download verschwand mit dem Server.
 
@@ -157,4 +164,4 @@ Wie du mitmachen kannst (Issues, Pull Requests, Mitbetreuer werden): siehe [CONT
 
 [MIT](../LICENSE)
 
-<sub>Keywords: game preservation · time travel testing · multi-agent · DeepSeek · ChatGPT · Codex · shut down game · server shutdown · offline mode · APK repack · Lua · LayaAir · Unity · Cocos · IL2CPP · HybridCLR · WebGL · reverse engineering for preservation · screen recording OCR · keyframe extraction · Claude Code skill · agent skills · Zeitreise-Tests · Multi-Agent-System · KI-Agenten · Spiel eingestellt · Server abgeschaltet · Offline spielen · Spielebewahrung · Mobile Game ohne Server · Serverabschaltung</sub>
+<sub>Keywords: game preservation · time travel testing · multi-agent · DeepSeek · ChatGPT · Codex · shut down game · server shutdown · offline mode · APK repack · Lua · LayaAir · Unity · Cocos · IL2CPP · HybridCLR · Adobe AIR · WebGL · reverse engineering for preservation · screen recording OCR · keyframe extraction · Claude Code skill · agent skills · Zeitreise-Tests · Multi-Agent-System · KI-Agenten · Spiel eingestellt · Server abgeschaltet · Offline spielen · Spielebewahrung · Mobile Game ohne Server · Serverabschaltung</sub>

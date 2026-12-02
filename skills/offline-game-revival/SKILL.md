@@ -118,12 +118,13 @@ worker 按规格实现，scout 只读搜索。交接格式、各阶段怎么拆�
 - `references/route-unity-hotfix-cs.md` — 路线：Unity Mono / ET Hotfix / HybridCLR，包内 C# 模拟服；固定前缀不是加密、热更 DLL 和 AOT 元数据 DLL 怎么分、扁平覆写树、Cecil 锚点、下一帧回注防死锁
 - `references/route-cocos-js-lua.md` — 路线：Cocos JS / Lua / 双 Lua 线程 / LuaJIT + Protobuf，包内内存环回；加密容器配方、零 apktool 换入口、薄壳 Activity 接管、PB 负数和默认值两个坑、超 ZIP32 上限
 - `references/route-webgl-h5-worker.md` — 路线：WebView 壳 + Unity WebGL/H5，先 H5 闭环后封壳，常驻原版 DLL 做战斗 Worker，无头通关机器人
+- `references/route-adobe-air-as3.md` — 路线：Adobe AIR + AS3，认出伪装成 `.app` 的主 SWF、FFDec 重编（以 P-code 为准、新类要进 ABC）、在统一发送入口截获做包内 AS3 模拟服、Local Store 三件套存档、ANE 本地门面、覆盖安装缓存
 - `references/policy-presets.md` — 产品默认值：1:1 原版 UI、`[重建]` 规则登记、付费改本地代金券、AI 对手随战力成长、收益倍率、GM 隔离
 - `references/autopilot.md` — 批次推进：开工检查顺序、推进优先级、七条防空转规矩、什么时候停下找用户
 - `references/independent-qa.md` — 独立终验：防虚绿审计、回包契约扫描、T1–T5、清数据真断网双冷启、发行门禁、诚实交付说明
 - `references/red-lines.md` — 多项目并行时的硬红线：零绝对路径、写接口不许默认成功、原子写档、磁盘熔断、单设备锁
-- `scripts/recon_apk.py` · `device_guard.py` · `disk_budget.py` · `qa_oracle.py` · `strip_internet_axml.py` · `apk_replace.py` · `guard_hook.py` — 只读侦察、设备锁和安全推送、磁盘熔断和防目录链接的清理、日志裁判、零 apktool 去 INTERNET 权限、保留压缩方式换 APK 条目、可选的命令拦截钩子（都只用标准库）
-- `templates/` — `KICKOFF-AUTH.md`、`PROJECT-AGENTS.md`、`HANDOFF.md`、`PROGRESS-MATRIX.csv`、`BUG-LIST.md`
+- `scripts/recon_apk.py` · `device_guard.py` · `disk_budget.py` · `qa_oracle.py` · `strip_internet_axml.py` · `apk_replace.py` · `guard_hook.py` · `screencap_webp.py` — 只读侦察、设备锁和安全推送、磁盘熔断和防目录链接的清理、日志裁判、零 apktool 去 INTERNET 权限、保留压缩方式换 APK 条目、可选的命令拦截钩子（都只用标准库）
+- `templates/` — `KICKOFF-AUTH.md`、`PROJECT-AGENTS.md`、`HANDOFF.md`、`PROGRESS-MATRIX.csv`、`BUG-LIST.md`、`本地规则登记.md`、`已关闭功能清单.md`（给玩家看）、`值班日志.md`
 - `references/patch.md` — 锚点补丁与重打包；脚本游戏不重编也能注入
 - `references/verify.md` — 真机验收闭环；录演示视频
 - `references/playtest.md` — 全新档正常游玩复测、门槛分项记录、数值校准顺序
@@ -139,3 +140,4 @@ worker 按规格实现，scout 只读搜索。交接格式、各阶段怎么拆�
 - `references/case-c-micro-client.md` — 案例 C（大厂微端，Unity Mono + SLua）：资源清单对账、Lua 头字节、Mono 程序集半加密与 PE 头重建、加固壳的去除（改 dex 开关 + 从进程内存导出明文程序集）、launchconf 开关、用探针包让游戏自带的云 SDK 自己探测服务器；五层开屏 / 协议页换成免责声明（引擎开屏、C# 播的视频、剧情 CG 开头）；整个写在 Lua 里、回包不序列化的本地服务器（属性袋冒充字节流）；从玩家手机备份（小米 `.bak` = 头 + Android Backup + tar）补齐全部资源、换成终版底包、把热更层（Lua、清单、热更过的包内资源）并进 APK，避开微端首启清理
 - `references/case-d-native-ai-chat.md` — 案例 D（原生 Kotlin + Live2D，核心玩法是服务器大模型聊天）：带 PairIP 的版本直接放弃；smali 只删调用不整段重写；接用户自己的 OpenAI 兼容接口（含局域网 / 手机本机模型）；用包内原台词做人设卡和语气样本防 OOC、出戏重试与兜底；装扮部件；minSdk 29 的包在安卓 9 模拟器上跑；拆分包合成单个 APK；假接口 + adb reverse 验聊天
 - `references/case-g-laya-sproto.md` — 案例 G（LayaAir + 长连接 sproto 协议的剧情养成手游，整包在手）：协议定义文件转 schema、网络层替换点、启动死循环、客户端算 / 服务端算的分法、引导的隐性前提、自动推进脚本、正式包的全局异常处理器；默认回空包、领奖报错、虚拟玩家等玩家反馈批见 `pitfalls.md`
+- `references/case-q-unity-slua-before-shutdown.md` — 案例 Q（Unity IL2CPP + SLua 剧情解谜，关服前 7 周开工）：本地 CDN 边用边镜像官方资源、末字节明文的循环异或、InjectFix 换掉目标函数、热更 Lua 没加载被当成界面 bug、服务器先发心跳

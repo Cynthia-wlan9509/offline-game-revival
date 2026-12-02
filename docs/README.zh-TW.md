@@ -10,7 +10,7 @@
 
 ![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-8A2BE2)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-D97757)
-![Engines](https://img.shields.io/badge/engines-Unity%20%7C%20LayaAir%20%7C%20Cocos%20%7C%20WebGL-2ea44f)
+![Engines](https://img.shields.io/badge/engines-Unity%20%7C%20LayaAir%20%7C%20Cocos%20%7C%20AIR%20%7C%20WebGL-2ea44f)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 [![GitHub stars](https://img.shields.io/github/stars/Cynthia-wlan9509/offline-game-revival?style=flat&logo=github&label=stars&color=f5c518)](https://github.com/Cynthia-wlan9509/offline-game-revival/stargazers)
 
@@ -24,7 +24,7 @@
 
 這套東西全是我自己摸索出來的。我開始時對遊戲開發一竅不通，一個教學都沒看過，從第一天起就是在跟 AI 許願（Claude、DeepSeek、GPT-6 Astra），做不到我想要的樣子就讓它返工。所以跟別人講的有重合、有不一樣的地方，都很正常。這裡的判斷方法、流程和踩過的坑，都來自我在多款真實遊戲上的試錯。
 
-**目前累計：16 款停服遊戲**，涵蓋 Unity + Lua、Unity Mono / SLua、Unity IL2CPP、HybridCLR、LayaAir、Cocos（JS / Lua / LuaJIT）、Unity WebGL / H5，以及原生 Kotlin + Live2D——有劇情和約會遊戲、卡牌對戰、修仙遊戲、AI 角色聊天遊戲等。完整清單見[經過真實遊戲驗證](#-經過真實遊戲驗證)。
+**目前累計：23 款已停服或即將停服的遊戲**，涵蓋 Unity + Lua、Unity Mono / SLua / uLua、Unity IL2CPP（+ xLua / SLua）、HybridCLR、LayaAir、Cocos（JS / Lua / LuaJIT）、Adobe AIR、Unity WebGL / H5，以及原生 Kotlin + Live2D——有劇情和約會遊戲、卡牌對戰、怪獸／寵物收集養成、修仙遊戲、劇情解謎遊戲、AI 角色聊天遊戲等。完整清單見[經過真實遊戲驗證](#-經過真實遊戲驗證)。
 
 ## ✨ 內容總覽
 
@@ -41,13 +41,13 @@
 | ⏩ **時間快轉測試** *(新)* | `scripts/timewarp` 把你的假伺服器放進虛擬時鐘沙盒：快轉好幾天、模擬重啟 App，並**逐筆稽核每一項獎勵**——回應寫著「獲得 50 鑽石」但存檔沒變，就判定失敗。一秒鐘模擬 30 天的遊玩，看每道關卡門檻在第幾天才解得開。零相依套件。 |
 | 🤝 **任何 Agent、任何模型** *(新)* | 透過 `SKILL.md` + `AGENTS.md`，支援 Claude Code、Codex、Cursor、Copilot、OpenCode、Gemini CLI 等。內附 scout / worker / verifier 三種子 Agent 角色，讓昂貴的模型負責決策、便宜的模型負責跑腿。完全沒有 Agent？把 `prompts/chat-playbook.md` 貼進 DeepSeek / ChatGPT，照它給的指令執行就行。 |
 | 🚦 **開工 → 批次推進 → 獨立終驗** *(新)* | 給要連跑好幾天、沒人盯著的大型專案：開頭讓你花兩分鐘勾一張預先授權單；之後一次只推一項，卡住兩輪探針或 45 分鐘就記下來換下一項；最後換一個工作階段來驗，不信開發線自己報的「全綠」——先把虛的通過降級，再走遍所有按鈕、戰鬥贏一次輸一次都對帳、領獎中途強殺、虛擬時鐘跑 10 天，最後清資料、清空熱更新目錄、斷網，連續冷啟動兩次。預先授權單、交接、進度矩陣、bug 清單都有範本。 |
-| 🧭 **依引擎分的路線** *(新)* | 每種架構一頁：Unity IL2CPP 沒有腳本層（同行程內嵌 Python 本機回環伺服器）、Unity Mono / ET / HybridCLR（套件內 C# 模擬伺服器）、Cocos JS / Lua / LuaJIT + Protobuf（記憶體內回環、薄殼 Activity 接管）、Unity WebGL / H5 微端（先讓 H5 跑通再封殼，原版 DLL 常駐做戰鬥計算）。 |
+| 🧭 **依引擎分的路線** *(新)* | 每種架構一頁：Unity IL2CPP 沒有腳本層（同行程內嵌 Python 本機回環伺服器）、Unity Mono / ET / HybridCLR（套件內 C# 模擬伺服器）、Cocos JS / Lua / LuaJIT + Protobuf（記憶體內回環、薄殼 Activity 接管）、Unity WebGL / H5 微端（先讓 H5 跑通再封殼，原版 DLL 常駐做戰鬥計算）、Adobe AIR + AS3（在統一發送入口後面做套件內 AS3 模擬伺服器）。 |
 | 🧰 **偵察與防護腳本** *(新)* | 只用 Python 標準函式庫：一次唯讀偵察 APK（引擎、ABI、ZIP32 上限、加固殼、UnityFS 前綴、資源清單差集）；單裝置鎖和中文路徑安全推送；不順著目錄連結刪東西的磁碟熔斷；日誌裁判；不用 apktool 移除 `INTERNET` 權限；替換 APK 項目時保持音訊不壓縮；可選的工具鉤子，攔住 `adb kill-server`、`svc wifi disable` 這類會打斷其他專案模擬器的指令。 |
-| 📚 **失敗紀錄簿** | 約 230 KB、近 300 條真實踩坑紀錄：症狀 → 根本原因 → 解法。包括啟動競態造成的崩潰、UI 悄悄跑到畫面外、被假回應「毒化」的池化 XHR 物件、永遠寫不進磁碟的存檔…… |
+| 📚 **失敗紀錄簿** | 約 310 KB、約 440 條真實踩坑紀錄：症狀 → 根本原因 → 解法。包括啟動競態造成的崩潰、UI 悄悄跑到畫面外、被假回應「毒化」的池化 XHR 物件、永遠寫不進磁碟的存檔…… |
 
 ## 🏆 經過真實遊戲驗證
 
-這套實戰手冊，提煉自 16 款已停服的商業手遊的復活過程：
+這套實戰手冊，提煉自 23 款已停服（或即將停服）的商業手遊的復活過程：
 
 - **案例 A——Unity + Lua**：完整的單機紀念版，已在實體 Android 14 手機上驗證。
 - **案例 B——LayaAir native + JavaScript**：在本機重新實作 315 個伺服器端點、700 多條回歸斷言，所有主要系統（劇情章節、戰鬥、抽卡、寵物、約會、爬塔、活動）都在實機上逐一點過。
@@ -63,6 +63,13 @@
 - **案例 N——Cocos2d-x，兩條 Lua 執行緒 + 原始 TCP + protobuf**：網路層在記憶體裡迴路；負的 `int32` 值和被丟掉的預設欄位，兩個方向都修好了。
 - **案例 O——Cocos2d-x 2.x + LuaJIT 2.1 + 4.2 GB 擴充包**：一個 APK 裝不下（ZIP32 的限制），所以資料放在包外；一個很薄的新 Activity 接管啟動入口，原本的 DEX 一點沒動。
 - **案例 P——Unity Mono**：不用一長串補丁鏈，改用一棵扁平的覆蓋目錄樹；在宿主上用 Mono.Cecil 打錨點補丁，直接在原清單裡拿掉 `INTERNET`。
+- **案例 Q——Unity 2018 IL2CPP + SLua 劇情解謎遊戲，關服前 7 週開工**：趁官方 CDN 還在，本機 CDN 按遊戲實際請求逐個檔案鏡像下來；改 `libil2cpp` 讓用戶端指向它，Python 本機伺服器照原版主動發心跳。模擬器上實測：斷網冷啟 → 登入 → 開場劇情 → 建角 → 主畫面 → 第一章。還在做。
+- **案例 R——Cocos2d-x + LuaJIT，怪獸收集養成**：套件內 Lua 記憶體回環伺服器，零 `INTERNET`；58 項標準功能、368 條追蹤到的依賴、12,331 項 Lua 回歸檢查；徹底斷網的模擬器上連續兩次冷啟通過。
+- **案例 S——Cocos2d-x 3.11 + LuaJIT 2.0.3，生物收集養成**：戰鬥保留原版 C++：201 項清單裡 138 項真機實測並重啟對帳；早期版本和終版都復活了。
+- **案例 T——Adobe AIR + AS3，魔物孵化與牧場**：主 SWF 偽裝成 `.app` 檔案；在統一發送入口攔截，套件內 AS3 模擬伺服器，Local Store 原子存檔，原生擴充換成本機門面；三輪真機驗收。
+- **案例 U——Cocos2d-x 3.6 + LuaJIT 2.0.3，召喚收集養成**：保留原版戰鬥，純 Lua 本機伺服器；138 個模組裡 50 個真機對帳、82 個宿主測試閉環。
+- **案例 V——Unity 4.6 Mono + uLua**：原版 C# 戰鬥（13,456 個方法）一行不改；宿主 16,048 項全綠，ARM 和 x86 模擬器上打通第 1–2 章共 14 關，升級時存檔遷移。
+- **案例 W——Unity 2018 IL2CPP + xLua 卡牌 RPG**：保留原介面和戰鬥演出，套件內 Lua 模擬伺服器 + 本機帳本；554/554 條紀錄對帳，1,264 次網路取樣零外連。
 
 還有一款半天就停了：遊戲本體是進遊戲後才下載的，伺服器一關就沒了。
 
@@ -157,4 +164,4 @@ BUGGY=1 node skills/offline-game-revival/scripts/timewarp/examples/mini.test.js 
 
 [MIT](../LICENSE)
 
-<sub>Keywords: game preservation · time travel testing · multi-agent · DeepSeek · ChatGPT · Codex · shut down game · server shutdown · offline mode · APK repack · Lua · LayaAir · Unity · Cocos · IL2CPP · HybridCLR · WebGL · reverse engineering for preservation · screen recording OCR · keyframe extraction · Claude Code skill · agent skills · 時間快轉測試 · 多 Agent 協作 · 多模型協作 · 停服遊戲 · 遊戲停運 · 單機化 · 離線版 · 遊戲保存 · 螢幕錄影 OCR</sub>
+<sub>Keywords: game preservation · time travel testing · multi-agent · DeepSeek · ChatGPT · Codex · shut down game · server shutdown · offline mode · APK repack · Lua · LayaAir · Unity · Cocos · IL2CPP · HybridCLR · Adobe AIR · WebGL · reverse engineering for preservation · screen recording OCR · keyframe extraction · Claude Code skill · agent skills · 時間快轉測試 · 多 Agent 協作 · 多模型協作 · 停服遊戲 · 遊戲停運 · 單機化 · 離線版 · 遊戲保存 · 螢幕錄影 OCR</sub>
