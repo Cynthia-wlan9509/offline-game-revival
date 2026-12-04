@@ -96,6 +96,10 @@ worker 按规格实现，scout 只读搜索。交接格式、各阶段怎么拆�
 2. **删东西前先看是不是链接。** 硬盘满了让 AI 写清理脚本，脚本顺着目录链接（Windows junction）把另一头的源码和签名私钥一起删了，靠原始安装包和备份才重建回来。
    删之前先列出目录里的链接，拆掉链接再删；源码、签名私钥、授权记录在工作区之外常备一份（被 .gitignore 排除的目录尤其要备份：推到私有仓库前先扫一遍大文件和私钥，备份后逐文件比对哈希）。→ `references/pitfalls/agent-workflow.md`
 
+## 卡顿：先量再改
+
+玩家说"切画面卡""一存档就卡"时，先在真机上把那一下拆段打时间戳，再动手。最常见的误诊是把锅甩给写盘，去做批量存、只存一小块；实例里慢的其实是每次改动都读好几个大存档串，批量存反而更卡。其他常见元凶：热档里塞了战报录像、安卓无 JIT 时纯脚本编解码和校验、页面打开时等一个本地没接的请求到超时、进全屏页时关掉底层面板导致整张地图重建、每次操作全量广播背包。量法、症状对照和修法见 `references/stutter.md`。
+
 ## 常见失败模式
 
 微端资源不全（包里只有一部分）、跨域 UI 层级残留、资源校验失败、存档不持久、离线网络层抛异常打断调用方、配置表未就绪就进游戏、文档漂移导致新 Agent 走旧链路、交付包与源码基线不一致（装了旧包）、放行类开关硬编码导致校验静默失效、真机存档读写卡顿（每次变更读好几个大 blob，模拟器看不出，还容易误诊成 Save 慢）、"离线版"一联网就被原生 SDK 带着往外发设备信息（测试都在断网下做所以看不到；去掉 INTERNET 权限并在发包检查里拦）。默认回空包悄悄锁住玩法或清零数值、领奖被拒时玩家只看到一句拟声词（连点 / 过零点 / 存档冻结三个触发）、多人系统做成虚拟玩家后衣服不全被投诉、繁转简把拿来比较的字也转了、离线加载卡在等永远等不到的服务器推送或 CDN 视频（标成"已看过"）、测试用真时钟（日期一进活动期就全红，一律钉时钟）。逐条见 `references/pitfalls.md`（索引，按阶段分文件）。
@@ -133,6 +137,7 @@ worker 按规格实现，scout 只读搜索。交接格式、各阶段怎么拆�
 - `scripts/llm_structure.py` — 把 OCR 分块批量交给任意 OpenAI 兼容模型（DeepSeek / OpenAI / 通义 / Kimi / Ollama）结构化并合并
 - `references/timewarp.md` — 时间快进测试：虚拟时钟、重启持久化、奖励对账、N 天经济模拟（`scripts/timewarp/`，Node 零依赖）
 - `references/multi-agent.md` — 主 agent / worker / scout 分工与交接格式；省 token（快照 + 新会话、控制输出大小）；新游戏三路并行出 demo、暂停时留恢复点、共用模拟器、会话归档
+- `references/stutter.md` — 卡顿专章：真机分段计时、先分清"在算 / 在等超时 / 在重建界面"，存档读写、热档膨胀、无 JIT、等超时、面板重建、全量广播等症状对照和修法，改完怎么验收
 - `references/pitfalls.md` — 失败账本索引（现象 → 原因 → 修法）；条目按阶段分在 `references/pitfalls/`：recon-unpack / patch-build / local-server / save-data / ui-assets / device-emulator / test-verify / release-distribution / agent-workflow / windows-emulator-build，查法是 `grep -rn 关键词 references/pitfalls/`
 - `references/distribution.md` — （适用于自己做的游戏、有授权的分发和二创/同人）发新包不丢存档、一种包按授权码分档、活动开期、玩家自定义内容、存档迁移、上线后的 bug 反馈闭环；包被外传之后、分档第三版和机器人按档位签码、自动私信安全阀、把工具交给不写代码的人
 - `references/case-a-unity-lua.md` — 完整案例：案例 A（Unity + Lua 手游）离线纪念版
