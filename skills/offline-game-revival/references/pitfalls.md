@@ -2,7 +2,7 @@
 
 现象 → 原因 → 修法。下次遇到同样症状直接查这里。读到的坑花一分钟，踩进去的坑花一晚上。
 
-2026-11-19 起按阶段拆成 `pitfalls/` 下的文件，条目原文没改，共约 300 条；2026-11-25 加了 `windows-emulator-build.md`；2026-12-02 又补了约 140 条（Cocos2d-x LuaJIT、Adobe AIR、Unity 4.x uLua、IL2CPP + xLua 几款新游戏和案例 Q），现在约 440 条。只打开和眼前症状有关的那一份，别整目录读进来（最大的一份约 85 KB）。
+2026-11-19 起按阶段拆成 `pitfalls/` 下的文件，条目原文没改，共约 300 条；2026-11-25 加了 `windows-emulator-build.md`；2026-12-02 又补了约 140 条（Cocos2d-x LuaJIT、Adobe AIR、Unity 4.x uLua、IL2CPP + xLua 几款新游戏和案例 Q），2026-12-22 又加了 59 条，现在约 500 条。只打开和眼前症状有关的那一份，别整目录读进来（最大的一份约 85 KB）。
 
 - `pitfalls/recon-unpack.md` — 侦察和解包：先核实停服状态、改头不是加密、微端只有 1/4、同版本号不同包、首启清理删掉推上去的资源、导入后仍说"没下载"、反编译内容和文件名对不上、protobuf 解配置表、镜像 CDN 限流、导出素材。
 - `pitfalls/patch-build.md` — 补丁和打包：分配内存失败 / CRC Mismatch、宿主文件和脚本包体积上限、压缩后等于原大小的块、锚点在多个类重复、补丁 ID 抄错版本、转义换行写坏宿主、heredoc / PowerShell 改文件吃反斜杠、模块按文件名拼接互相覆盖、smali 别整段重写、降 minSdk、aapt2 中文路径、拆分包合成。
@@ -24,6 +24,6 @@ grep -rn -i "关键词" references/pitfalls/
 grep -rn "^## \|^\*\*" references/pitfalls/<文件>.md   # 只看一份文件的条目标题
 ```
 
-常用关键词：`CRC`、`16 MiB`、`SIGSEGV`、`NullReference`、`主线程`、`Frida`、`junction`、`worktree`、`heredoc`、`BlueStacks`、`adb`、`INTERNET`、`授权码`、`本机码`、`存档`、`种子`、`弹窗`、`Canvas`、`红点`、`微端`、`Laya`、`conch`、`smali`。
+常用关键词：`CRC`、`16 MiB`、`SIGSEGV`、`NullReference`、`主线程`、`Frida`、`junction`、`worktree`、`heredoc`、`BlueStacks`、`adb`、`INTERNET`、`授权码`、`本机码`、`存档`、`种子`、`弹窗`、`Canvas`、`红点`、`微端`、`Laya`、`conch`、`smali`、`circular`、`换日`、`零点`、`开服天数`、`排序`、`引导`、`校验串`、`外发`、`houdini`。
 
 新坑写进对应分文件的末尾，格式照抄：`## 标题（案例 X 日期）` + `- 现象 / 原因 / 修法`。案例名用字母，不写真实游戏名。

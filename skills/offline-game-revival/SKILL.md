@@ -120,6 +120,7 @@ worker 按规格实现，scout 只读搜索。交接格式、各阶段怎么拆�
 - `references/kickoff.md` — 开工：第 0 步脚本侦察、10 分钟破壳探针、路线决策表、换薄壳前必核 5 项、预授权、Day-0 建基、秒级快循环四件套、最小垂直闭环
 - `references/route-unity-il2cpp-python.md` — 路线：Unity IL2CPP 没有脚本层时，同进程内嵌 Python 本地回环服 + SQLite + 网页 GM
 - `references/route-unity-hotfix-cs.md` — 路线：Unity Mono / ET Hotfix / HybridCLR，包内 C# 模拟服；固定前缀不是加密、热更 DLL 和 AOT 元数据 DLL 怎么分、扁平覆写树、Cecil 锚点、下一帧回注防死锁
+- `references/route-unity-32to64.md` — 路线：原包只有 32 位、新手机装不上时，搬到 Unity 6 / arm64：三道关卡、改写原版 DLL 不重编、补类型表、填回原版 GLSL、引擎行为变化清单、编译内存和装机
 - `references/route-cocos-js-lua.md` — 路线：Cocos JS / Lua / 双 Lua 线程 / LuaJIT + Protobuf，包内内存环回；加密容器配方、零 apktool 换入口、薄壳 Activity 接管、PB 负数和默认值两个坑、超 ZIP32 上限
 - `references/route-webgl-h5-worker.md` — 路线：WebView 壳 + Unity WebGL/H5，先 H5 闭环后封壳，常驻原版 DLL 做战斗 Worker，无头通关机器人
 - `references/route-adobe-air-as3.md` — 路线：Adobe AIR + AS3，认出伪装成 `.app` 的主 SWF、FFDec 重编（以 P-code 为准、新类要进 ABC）、在统一发送入口截获做包内 AS3 模拟服、Local Store 三件套存档、ANE 本地门面、覆盖安装缓存
