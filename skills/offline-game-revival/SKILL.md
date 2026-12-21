@@ -147,3 +147,4 @@ worker 按规格实现，scout 只读搜索。交接格式、各阶段怎么拆�
 - `references/case-d-native-ai-chat.md` — 案例 D（原生 Kotlin + Live2D，核心玩法是服务器大模型聊天）：带 PairIP 的版本直接放弃；smali 只删调用不整段重写；接用户自己的 OpenAI 兼容接口（含局域网 / 手机本机模型）；用包内原台词做人设卡和语气样本防 OOC、出戏重试与兜底；装扮部件；minSdk 29 的包在安卓 9 模拟器上跑；拆分包合成单个 APK；假接口 + adb reverse 验聊天
 - `references/case-g-laya-sproto.md` — 案例 G（LayaAir + 长连接 sproto 协议的剧情养成手游，整包在手）：协议定义文件转 schema、网络层替换点、启动死循环、客户端算 / 服务端算的分法、引导的隐性前提、自动推进脚本、正式包的全局异常处理器；默认回空包、领奖报错、虚拟玩家等玩家反馈批见 `pitfalls.md`
 - `references/case-q-unity-slua-before-shutdown.md` — 案例 Q（Unity IL2CPP + SLua 剧情解谜，关服前 7 周开工）：本地 CDN 边用边镜像官方资源、末字节明文的循环异或、InjectFix 换掉目标函数、热更 Lua 没加载被当成界面 bug、服务器先发心跳
+- `references/case-r-cocos3-before-shutdown.md` — 案例 R（Cocos Creator 3，服务器算战斗，关服前开工）：录包 → 回放版 → 谁都能新建角色的通用版；用录像验战斗规则、四道自动检查、引导锁屏
