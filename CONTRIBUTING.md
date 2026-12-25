@@ -22,7 +22,7 @@ Thanks for helping keep dead games playable.
 
 - Game assets, decompiled or decrypted game code, or anything extracted from an APK.
 - Decryption keys, signing keys, keystore passwords, API keys, tokens.
-- Player data: saves, account IDs, device serials, license codes, names or messages from player communities.
+- Player data: saves, account IDs, device serials, license codes, names or messages from player communities. (The one exception is the [supporters page](docs/SUPPORTERS.md), which only the author edits: nicknames only, removed on request.)
 - Download links to modified builds.
 - Guides to publishing or reselling modified builds, making cheats, or running private servers for profit.
 
@@ -54,7 +54,7 @@ This project is about games whose official service has ended. Please keep live g
 
 - 游戏资源、反编译或解密出来的游戏代码，以及任何从 APK 里拆出来的东西。
 - 解密密钥、签名私钥、keystore 密码、API key、token。
-- 玩家数据：存档、账号 ID、设备序列号、授权码、玩家群里的昵称和聊天内容。
+- 玩家数据：存档、账号 ID、设备序列号、授权码、玩家群里的昵称和聊天内容。（唯一的例外是[感谢名单](docs/SUPPORTERS.md)：只有作者本人改，只放昵称，想去掉随时说。）
 - 改版安装包的下载链接。
 - 教人公开发布或倒卖改版安装包、制作外挂、运营私服牟利的内容。
 

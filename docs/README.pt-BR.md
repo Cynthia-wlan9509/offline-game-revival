@@ -24,7 +24,7 @@ Todo ano, centenas de jogos mobile são desativados. O APK continua no celular d
 
 Tudo isto fui descobrindo por conta própria. Comecei sem saber nada de desenvolvimento de jogos e não li um único tutorial: desde o primeiro dia fiquei fazendo pedidos à IA (Claude, DeepSeek, GPT-6 Astra) e mandando refazer quando o resultado não era o que eu queria. Por isso é normal que algumas coisas coincidam com o que outras pessoas dizem e outras não. Os critérios de decisão, o fluxo de trabalho e as armadilhas registradas aqui vêm das minhas próprias tentativas e erros em vários jogos reais.
 
-**Até agora: 23 jogos**, com servidores desligados ou prestes a ser desligados, em Unity + Lua, Unity Mono / SLua / uLua, Unity IL2CPP (+ xLua / SLua), HybridCLR, LayaAir, Cocos (JS / Lua / LuaJIT), Adobe AIR, Unity WebGL / H5 e Kotlin nativo + Live2D — jogos de história e de namoro, jogos de cartas, jogos de colecionar monstros, um jogo de xianxia, um jogo de quebra-cabeça com história, um jogo de chat com personagens de IA e mais. A lista completa está em [Provado em jogos reais](#-provado-em-jogos-reais).
+**Até agora: 25 jogos**, com servidores desligados ou prestes a ser desligados, em Unity + Lua, Unity Mono / SLua / uLua, Unity IL2CPP (+ xLua / SLua), HybridCLR, LayaAir, Cocos (JS / Lua / LuaJIT), Adobe AIR, NeoX (Python), Unity WebGL / H5 e Kotlin nativo + Live2D — jogos de história e de namoro, jogos de cartas, jogos de colecionar monstros, um jogo de xianxia, um jogo de quebra-cabeça com história, um jogo de chat com personagens de IA e mais. A lista completa está em [Provado em jogos reais](#-provado-em-jogos-reais).
 
 ## ✨ O que tem aqui
 
@@ -43,11 +43,11 @@ Tudo isto fui descobrindo por conta própria. Comecei sem saber nada de desenvol
 | 🚦 **Kickoff → lotes → QA independente** *(novo)* | Para projetos grandes que rodam vários dias sem supervisão: uma folha de pré-autorização de dois minutos no começo, depois um lote por vez com limites de tempo rígidos (duas rodadas de sondagem ou 45 minutos sem progresso → registra e segue) e, no fim, uma conferência feita por outra sessão que não confia no "tudo verde" da linha de desenvolvimento: aprovações otimistas são rebaixadas, cada botão é percorrido, as batalhas são vencidas *e* perdidas e conferidas com o registro, o processo é encerrado no meio de uma transação, 10 dias virtuais e, por fim, dados limpos + pasta de atualização a quente vazia + rede desligada, com duas inicializações a frio. Há modelos para a folha, a passagem de bastão, a matriz de progresso e a lista de bugs. |
 | 🧭 **Rotas por engine** *(novo)* | Uma página por arquitetura: Unity IL2CPP sem camada de script (servidor Python de loopback embutido no mesmo processo), Unity Mono / ET / HybridCLR (servidor C# dentro do pacote), Cocos JS / Lua / LuaJIT + Protobuf (loopback em memória, Activity enxuta que assume o controle), Unity WebGL / microclientes H5 (primeiro o H5, o invólucro por último, a DLL original como worker residente de batalha), Adobe AIR + AS3 (servidor AS3 dentro do pacote, atrás do único ponto de entrada de envio). |
 | 🧰 **Scripts de reconhecimento e proteção** *(novo)* | Só a biblioteca padrão do Python: reconhecimento de APK de uma vez e somente leitura (engine, ABI, limites do ZIP32, empacotadores, prefixos do UnityFS, diferenças de manifesto), trava de um único dispositivo com envio seguro para caminhos não ASCII, um fusível de orçamento de disco que não segue junctions, um oráculo de logs, remoção do `INTERNET` sem apktool, um substituidor de entradas do APK que mantém o áudio sem compressão e um hook opcional que bloqueia `adb kill-server`, `svc wifi disable` e outros comandos que quebram os emuladores de outros projetos. |
-| 📚 **Registro de falhas** | Cerca de 340 KB e cerca de 500 entradas de armadilhas reais: sintoma → causa raiz → correção. Crashes por condição de corrida na inicialização, UI que saiu da tela sem avisar, objetos XHR de pool "envenenados" por respostas falsas, saves que nunca chegavam ao disco… |
+| 📚 **Registro de falhas** | Cerca de 360 KB e cerca de 540 entradas de armadilhas reais: sintoma → causa raiz → correção. Crashes por condição de corrida na inicialização, UI que saiu da tela sem avisar, objetos XHR de pool "envenenados" por respostas falsas, saves que nunca chegavam ao disco… |
 
 ## 🏆 Provado em jogos reais
 
-O manual foi destilado da ressurreição de 23 jogos mobile comerciais cujos servidores foram desligados (ou estavam prestes a ser):
+O manual foi destilado da ressurreição de 25 jogos mobile comerciais cujos servidores foram desligados (ou estavam prestes a ser):
 
 - **Caso A — Unity + Lua**: build memorial single-player completo, verificado em um celular Android 14 físico.
 - **Caso B — LayaAir native + JavaScript**: 315 endpoints de servidor reimplementados localmente, mais de 700 asserções de regressão e todos os sistemas principais (capítulos da história, batalhas, gacha, pets, namoro, torre, eventos) testados na mão em um aparelho.
@@ -63,17 +63,19 @@ O manual foi destilado da ressurreição de 23 jogos mobile comerciais cujos ser
 - **Caso N — Cocos2d-x, duas threads Lua + TCP puro + protobuf**: a camada de rede em loopback na memória; valores `int32` negativos e campos padrão omitidos corrigidos nos dois sentidos.
 - **Caso O — Cocos2d-x 2.x + LuaJIT 2.1 + um pacote de expansão de 4.2 GB**: grande demais para um único APK (limites do ZIP32), então os dados ficam fora dele; uma Activity nova e enxuta assume o launcher sem mexer no DEX original.
 - **Caso P — Unity Mono**: uma árvore de override plana em vez de uma longa cadeia de patches, patches de âncora com Mono.Cecil no host e `INTERNET` removido do manifest no próprio lugar.
-- **Caso Q — Unity 2018 IL2CPP + SLua, jogo de quebra-cabeça com história, começado sete semanas antes do encerramento**: enquanto o CDN oficial ainda estava no ar, um CDN local o espelhou arquivo por arquivo conforme o jogo pedia; o `libil2cpp` foi patchado para apontar para ele, e um servidor local em Python envia os heartbeats que o cliente espera. Cold start offline → login → história de abertura → criação de personagem → tela principal → primeiro capítulo, verificado em um emulador. Ainda em andamento.
+- **Caso Q — Unity 2018 IL2CPP + SLua, jogo de quebra-cabeça com história, começado sete semanas antes do encerramento**: enquanto o CDN oficial ainda estava no ar, um CDN local o espelhou arquivo por arquivo conforme o jogo pedia; o `libil2cpp` foi patchado para apontar para ele, e um servidor local em Python envia os heartbeats que o cliente espera. Cold start offline → login → história de abertura → criação de personagem → tela principal → primeiro capítulo, verificado em um emulador. Agora o servidor roda dentro do pacote, um teste no lado do servidor percorre as 790 fases e as 18 fases especiais foram concluídas em um emulador (conectado ao mesmo servidor em um PC). Ainda em andamento.
 - **Caso R — Cocos2d-x + LuaJIT, coleção de monstros**: um servidor de loopback em Lua na memória, zero `INTERNET`; 58 funcionalidades padrão, 368 dependências rastreadas, 12,331 verificações de regressão em Lua; dois cold starts em um emulador totalmente isolado da rede passaram.
 - **Caso S — Cocos2d-x 3.11 + LuaJIT 2.0.3, coleção de criaturas**: com as batalhas mantidas no C++ original: 201 itens da lista, 138 testados em um dispositivo com reconciliação após reinício; uma versão inicial e a versão final foram ressuscitadas.
 - **Caso T — Adobe AIR + AS3, chocar monstros e rancho**: o SWF principal foi disfarçado de arquivo `.app`; um único ponto de entrada de envio interceptado, um servidor AS3 dentro do pacote, saves atômicos no Local Store, extensões nativas trocadas por stubs locais; três rodadas de aceitação em dispositivo.
 - **Caso U — Cocos2d-x 3.6 + LuaJIT 2.0.3, invocar e colecionar**: batalhas originais mantidas, um servidor local em Lua puro; de 138 módulos, 50 reconciliados em um dispositivo e 82 fechados em testes no host.
 - **Caso V — Unity 4.6 Mono + uLua**: a batalha original em C# (13,456 métodos) ficou intocada; 16,048 verificações no host verdes, capítulos 1–2 (14 fases) concluídos em emuladores ARM e x86, saves migrados ao atualizar.
 - **Caso W — Unity 2018 IL2CPP + xLua, RPG de cartas**: UI e efeitos de batalha originais mantidos, um servidor Lua dentro do pacote e um livro-razão local; 554/554 registros reconciliados, zero conexões de saída em 1,264 amostras de rede.
+- **Caso X — RPG em Cocos Creator 3 com batalhas calculadas no servidor, começado oito semanas antes do encerramento**: primeiro foi gravada a conta do próprio jogador; depois o servidor foi refeito para que qualquer pessoa possa criar um personagem novo e jogar desde o começo, sem nenhum vestígio da conta gravada no pacote. As regras de choque do combate foram conferidas com 396 ações gravadas de 23 lutas reais. Validado em um emulador sem rede; não publicado.
+- **Caso Y — engine NeoX com scripts em Python, batalha de cartas** (só demo offline, pausado): cerca de 47,000 arquivos de script convertidos de volta em código-fonte; as batalhas já rodam no celular, então o trabalho está no lado do servidor. Login falso → cena principal → duelos e aulas → primeira fase da história concluída e salva, em um emulador. Só o método é descrito, porque outros jogos dessa engine continuam no ar.
 
 Mais um jogo foi abandonado depois de meio dia: o jogo em si era baixado após a primeira abertura, e esse download morreu junto com o servidor.
 
-Os casos A–D e G estão escritos como estudos de caso completos (anonimizados) em [`references/`](../skills/offline-game-revival/references). Os casos E e F foram incorporados aos arquivos de referência, e os casos H–P, às páginas de rotas por engine (`route-*.md`), ao fluxo kickoff / lotes / QA e ao registro de falhas.
+Os casos A–D, G, Q, X e Y estão escritos como estudos de caso completos (anonimizados) em [`references/`](../skills/offline-game-revival/references). Os casos E e F foram incorporados aos arquivos de referência, e os casos H–P, às páginas de rotas por engine (`route-*.md`), ao fluxo kickoff / lotes / QA e ao registro de falhas.
 
 ## 🚀 Instalação
 
@@ -155,6 +157,10 @@ Reviveu um jogo com esta skill? Caiu em uma armadilha nova? Issues e PRs com **n
 Se isto salvou um jogo que você amava, uma ⭐ ajuda outros jogadores a encontrá-lo.
 
 Como participar (issues, pull requests, tornar-se mantenedor): veja [CONTRIBUTING.md](../CONTRIBUTING.md).
+
+## 💚 Apoiadores
+
+Obrigado a todas as pessoas que apoiaram o SWLab no Afdian (爱发电). Os nomes estão na [página de apoiadores](SUPPORTERS.md).
 
 ## ⭐ Histórico de estrelas
 

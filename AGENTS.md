@@ -6,7 +6,7 @@ Instructions for any coding agent (Codex, Cursor, Copilot, Gemini CLI, OpenCode,
 
 An Agent Skill for **game preservation**: turning a mobile game whose official servers are permanently shut down into an offline memorial build, and recovering lost server-side data from players' screenshots and screen recordings.
 
-- Entry point: [`skills/offline-game-revival/SKILL.md`](skills/offline-game-revival/SKILL.md). Read it first; it tells you which file under `references/` to load for each phase. Don't load all references up front. The failure ledger is split by phase into nine files under `references/pitfalls/` (about 230 KB in total, the largest about 65 KB); `references/pitfalls.md` is a short index, so open only the file you need or grep the folder.
+- Entry point: [`skills/offline-game-revival/SKILL.md`](skills/offline-game-revival/SKILL.md). Read it first; it tells you which file under `references/` to load for each phase. Don't load all references up front. The failure ledger is split by phase into ten files under `references/pitfalls/` (about 360 KB in total, the largest about 110 KB); `references/pitfalls.md` is a short index, so open only the file you need or grep the folder.
 - Scripts (all run locally, no network unless stated):
   - `scripts/harvest.py`: screenshots/recordings → keyframes → dedupe → OCR → per-screen text chunks (Python, OpenCV + RapidOCR)
   - `scripts/llm_structure.py`: chunks → any OpenAI-compatible model (DeepSeek, OpenAI, Qwen, Kimi, Ollama) → merged JSON/CSV. Network: the model API you choose. Key from env var.

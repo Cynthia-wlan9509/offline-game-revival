@@ -146,5 +146,7 @@ worker 按规格实现，scout 只读搜索。交接格式、各阶段怎么拆�
 - `references/case-c-micro-client.md` — 案例 C（大厂微端，Unity Mono + SLua）：资源清单对账、Lua 头字节、Mono 程序集半加密与 PE 头重建、加固壳的去除（改 dex 开关 + 从进程内存导出明文程序集）、launchconf 开关、用探针包让游戏自带的云 SDK 自己探测服务器；五层开屏 / 协议页换成免责声明（引擎开屏、C# 播的视频、剧情 CG 开头）；整个写在 Lua 里、回包不序列化的本地服务器（属性袋冒充字节流）；从玩家手机备份（小米 `.bak` = 头 + Android Backup + tar）补齐全部资源、换成终版底包、把热更层（Lua、清单、热更过的包内资源）并进 APK，避开微端首启清理
 - `references/case-d-native-ai-chat.md` — 案例 D（原生 Kotlin + Live2D，核心玩法是服务器大模型聊天）：带 PairIP 的版本直接放弃；smali 只删调用不整段重写；接用户自己的 OpenAI 兼容接口（含局域网 / 手机本机模型）；用包内原台词做人设卡和语气样本防 OOC、出戏重试与兜底；装扮部件；minSdk 29 的包在安卓 9 模拟器上跑；拆分包合成单个 APK；假接口 + adb reverse 验聊天
 - `references/case-g-laya-sproto.md` — 案例 G（LayaAir + 长连接 sproto 协议的剧情养成手游，整包在手）：协议定义文件转 schema、网络层替换点、启动死循环、客户端算 / 服务端算的分法、引导的隐性前提、自动推进脚本、正式包的全局异常处理器；默认回空包、领奖报错、虚拟玩家等玩家反馈批见 `pitfalls.md`
-- `references/case-q-unity-slua-before-shutdown.md` — 案例 Q（Unity IL2CPP + SLua 剧情解谜，关服前 7 周开工）：本地 CDN 边用边镜像官方资源、末字节明文的循环异或、InjectFix 换掉目标函数、热更 Lua 没加载被当成界面 bug、服务器先发心跳
-- `references/case-r-cocos3-before-shutdown.md` — 案例 R（Cocos Creator 3，服务器算战斗，关服前开工）：录包 → 回放版 → 谁都能新建角色的通用版；用录像验战斗规则、四道自动检查、引导锁屏
+- `references/case-q-unity-slua-before-shutdown.md` — 案例 Q（Unity IL2CPP + SLua 剧情解谜，关服前 7 周开工）：本地 CDN 边用边镜像官方资源、末字节明文的循环异或、InjectFix 换掉目标函数、热更 Lua 没加载被当成界面 bug、服务器先发心跳；用真服录像逐包对规则、遍历全部关卡
+- `references/case-x-cocos3-before-shutdown.md` — 案例 X（Cocos Creator 3，服务器算战斗，关服前开工）：录包 → 回放版 → 谁都能新建角色的通用版；用录像验战斗规则、四道自动检查、引导锁屏、关服前补录换掉推断
+- `references/case-y-neox-python.md` — 案例 Y（NeoX 引擎 + Python 脚本的卡牌对战，只做到离线演示）：先核实停没停服、怎么认出引擎、探针包、假服务器按玩法拆模块、几路并行、暂停怎么留恢复点
+- `references/self-made-content.md` — 自造内容：服务端规则丢了怎么补；取材顺序、数值和存档的规矩、排期、和玩家补贴冲突时怎么办、复刻停服前就结束的限时活动

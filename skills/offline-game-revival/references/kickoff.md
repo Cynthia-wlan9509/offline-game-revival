@@ -42,6 +42,7 @@
 | Cocos Creator (JS/JSC) 或 Cocos2d-x (Lua / 双 Lua 线程 / LuaJIT + PB) | **同进程包内 JS/Lua 拦截或内存环回服**（零 `INTERNET`、1 帧异步回注防重入；研发期可用 PC 假服 + `adb reverse` 过渡，交付切包内纯脚本；支持薄壳 `EngineActivity` 免改原 DEX 脱壳） | [arch-cocos-js-lua.md](route-cocos-js-lua.md) |
 | Unity Mono / ET Hotfix / **HybridCLR**（明文或轻偏移 C# DLL，如 `code.unity3d` / `bytes.unity3d`） | **包内 C# 模拟服**（优先扁平覆写树 `raw_baseline + overrides/ + offline/` 或 Mono.Cecil 极小锚点 + 独立 `OfflineLogic.dll`；零 Socket、AXML 等长删 `INTERNET`） | [arch-unity-hotfix-cs.md](route-unity-hotfix-cs.md) |
 | Unity IL2CPP 且**无** C# 热更层 / 无脚本层 | **同进程内嵌 ARM64 CPython + Secondary DEX + JNI 本地回环服 + SQLite + 网页 GM** | [arch-unity-il2cpp-py.md](route-unity-il2cpp-python.md) |
+| Cocos Creator 3，**战斗由服务器算**，但还没关服、能录到真实战斗 | **先录包、再重写成谁都能新建角色的通用版**（离线服打进主脚本，资源走首启导入） | [案例 X](case-x-cocos3-before-shutdown.md) |
 | Unity IL2CPP **+ xLua / SLua**（Lua 在 Resources 或热更目录，常见循环异或） | **包内 Lua 模拟服 + 本地账本**（保留原界面和战斗演出；开发期可先 PC 端 Python 服 + 本地 CDN，改 `libil2cpp` 取地址函数指向本机） | [案例 Q](case-q-unity-slua-before-shutdown.md)、[route-unity-il2cpp-python.md](route-unity-il2cpp-python.md) 第 3 节以后 |
 | 旧 Unity 4.x/5.x Mono **+ uLua / SLua**，战斗在 C# | **原 C# 战斗一行不改，Lua 层模拟服**（注意桥接对象是 `userdata`、原脚本可能覆写全局 `error()`） | [route-unity-hotfix-cs.md](route-unity-hotfix-cs.md)、`pitfalls/local-server.md` |
 | Adobe AIR（`libCore.so` + SWF，主 SWF 可能伪装成 `.app`） | **在统一发送入口截获，包内 AS3 模拟服 + Local Store 三件套原子存档**，ANE 换本地门面 | [route-adobe-air-as3.md](route-adobe-air-as3.md) |

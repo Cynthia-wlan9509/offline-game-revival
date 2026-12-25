@@ -24,7 +24,7 @@ Mỗi năm có hàng trăm game mobile đóng cửa. File APK vẫn nằm trong 
 
 Tất cả những điều này đều do tôi tự mày mò ra. Lúc bắt đầu tôi không biết gì về phát triển game và chưa từng đọc một hướng dẫn nào; ngay từ ngày đầu, tôi chỉ việc ước với AI (Claude, DeepSeek, GPT-6 Astra) và bắt nó làm lại khi kết quả chưa đúng ý. Vì vậy, có chỗ trùng hay khác với điều người khác nói đều là chuyện bình thường. Cách đánh giá, quy trình và những cái bẫy ghi ở đây đều đến từ việc tôi tự thử và sai trên nhiều game thật.
 
-**Cho đến nay: 23 game** đã hoặc sắp bị tắt máy chủ, chạy trên Unity + Lua, Unity Mono / SLua / uLua, Unity IL2CPP (+ xLua / SLua), HybridCLR, LayaAir, Cocos (JS / Lua / LuaJIT), Adobe AIR, Unity WebGL / H5 và Kotlin native + Live2D — game cốt truyện và hẹn hò, game đấu thẻ bài, game sưu tầm quái vật, một game tiên hiệp, một game giải đố cốt truyện, một game chat với nhân vật AI và nhiều game khác. Danh sách đầy đủ nằm ở mục [Đã kiểm chứng trên game thật](#-đã-kiểm-chứng-trên-game-thật).
+**Cho đến nay: 25 game** đã hoặc sắp bị tắt máy chủ, chạy trên Unity + Lua, Unity Mono / SLua / uLua, Unity IL2CPP (+ xLua / SLua), HybridCLR, LayaAir, Cocos (JS / Lua / LuaJIT), Adobe AIR, NeoX (Python), Unity WebGL / H5 và Kotlin native + Live2D — game cốt truyện và hẹn hò, game đấu thẻ bài, game sưu tầm quái vật, một game tiên hiệp, một game giải đố cốt truyện, một game chat với nhân vật AI và nhiều game khác. Danh sách đầy đủ nằm ở mục [Đã kiểm chứng trên game thật](#-đã-kiểm-chứng-trên-game-thật).
 
 ## ✨ Bên trong có gì
 
@@ -43,11 +43,11 @@ Tất cả những điều này đều do tôi tự mày mò ra. Lúc bắt đ�
 | 🚦 **Khởi động → theo lô → QA độc lập** *(mới)* | Dành cho dự án lớn chạy nhiều ngày không ai trông: đầu tiên là một phiếu tiền ủy quyền làm trong hai phút, sau đó mỗi lần chỉ làm một lô với giới hạn thời gian cứng (hai vòng thăm dò hoặc 45 phút không tiến triển → ghi lại rồi chuyển sang việc khác), và cuối cùng là một phiên riêng nghiệm thu, không tin vào "toàn xanh" của nhánh phát triển: các lượt pass lạc quan bị hạ xuống, mọi nút đều được duyệt qua, trận đấu thắng *và* thua đều đối chiếu với sổ, tắt tiến trình giữa chừng một giao dịch, chạy 10 ngày ảo, rồi dữ liệu sạch + thư mục hot-update trống + tắt mạng, khởi động nguội hai lần. Có sẵn mẫu cho phiếu ủy quyền, bàn giao, ma trận tiến độ và danh sách bug. |
 | 🧭 **Lộ trình theo engine** *(mới)* | Mỗi kiến trúc một trang: Unity IL2CPP không có lớp script (server Python loopback nhúng trong cùng tiến trình), Unity Mono / ET / HybridCLR (server C# nằm trong gói), Cocos JS / Lua / LuaJIT + Protobuf (loopback trong bộ nhớ, Activity mỏng tiếp quản), Unity WebGL / client mini H5 (chạy H5 trước, bọc vỏ sau cùng, DLL gốc chạy thường trú làm worker tính trận đấu), Adobe AIR + AS3 (server AS3 trong gói, đặt sau điểm vào gửi duy nhất). |
 | 🧰 **Script trinh sát & bảo vệ** *(mới)* | Chỉ dùng thư viện chuẩn của Python: trinh sát APK một lần và chỉ đọc (engine, ABI, giới hạn ZIP32, packer, tiền tố UnityFS, khác biệt manifest), khóa một thiết bị duy nhất kèm cách push an toàn cho đường dẫn không phải ASCII, cầu chì giới hạn dung lượng ổ đĩa không đi theo junction, log oracle, gỡ `INTERNET` mà không cần apktool, công cụ thay entry APK giữ nguyên âm thanh không nén, và một hook tùy chọn chặn `adb kill-server`, `svc wifi disable` cùng các lệnh khác làm hỏng trình giả lập của dự án khác. |
-| 📚 **Sổ ghi lỗi** | Khoảng 340 KB và khoảng 500 mục về những cái bẫy có thật: triệu chứng → nguyên nhân gốc → cách sửa. Crash do race condition lúc khởi động, UI âm thầm trôi ra ngoài màn hình, đối tượng XHR trong pool bị phản hồi giả "đầu độc", dữ liệu lưu không bao giờ được ghi xuống đĩa… |
+| 📚 **Sổ ghi lỗi** | Khoảng 360 KB và khoảng 540 mục về những cái bẫy có thật: triệu chứng → nguyên nhân gốc → cách sửa. Crash do race condition lúc khởi động, UI âm thầm trôi ra ngoài màn hình, đối tượng XHR trong pool bị phản hồi giả "đầu độc", dữ liệu lưu không bao giờ được ghi xuống đĩa… |
 
 ## 🏆 Đã kiểm chứng trên game thật
 
-Cẩm nang này được đúc kết từ việc hồi sinh 23 game mobile thương mại đã bị tắt máy chủ (hoặc sắp bị tắt):
+Cẩm nang này được đúc kết từ việc hồi sinh 25 game mobile thương mại đã bị tắt máy chủ (hoặc sắp bị tắt):
 
 - **Trường hợp A — Unity + Lua**: bản tưởng niệm chơi đơn đầy đủ, đã kiểm chứng trên một điện thoại Android 14 thật.
 - **Trường hợp B — LayaAir native + JavaScript**: 315 endpoint của máy chủ được cài đặt lại cục bộ, hơn 700 assertion hồi quy, và tất cả hệ thống chính (chương cốt truyện, chiến đấu, gacha, thú cưng, hẹn hò, tháp, sự kiện) đều được bấm thử trực tiếp trên thiết bị.
@@ -63,17 +63,19 @@ Cẩm nang này được đúc kết từ việc hồi sinh 23 game mobile thư�
 - **Trường hợp N — Cocos2d-x, hai luồng Lua + TCP thô + protobuf**: tầng mạng được loopback trong bộ nhớ; giá trị `int32` âm và các trường mặc định bị bỏ qua đã được sửa cả hai chiều.
 - **Trường hợp O — Cocos2d-x 2.x + LuaJIT 2.1 + gói mở rộng 4.2 GB**: quá lớn cho một APK (giới hạn ZIP32), nên dữ liệu nằm bên ngoài; một Activity mới mỏng nhẹ tiếp quản launcher mà không động đến DEX gốc.
 - **Trường hợp P — Unity Mono**: một cây override phẳng thay cho chuỗi patch dài, patch neo bằng Mono.Cecil trên host, và `INTERNET` được gỡ thẳng trong manifest.
-- **Trường hợp Q — Unity 2018 IL2CPP + SLua, game giải đố cốt truyện, bắt đầu bảy tuần trước khi đóng cửa**: khi CDN chính thức còn sống, một CDN cục bộ sao chép nó từng file theo yêu cầu của game; `libil2cpp` được patch để trỏ về đó, và một server cục bộ bằng Python gửi các heartbeat mà client chờ. Khởi động nguội offline → đăng nhập → cốt truyện mở đầu → tạo nhân vật → màn hình chính → chương đầu, đã kiểm chứng trên giả lập. Vẫn đang làm.
+- **Trường hợp Q — Unity 2018 IL2CPP + SLua, game giải đố cốt truyện, bắt đầu bảy tuần trước khi đóng cửa**: khi CDN chính thức còn sống, một CDN cục bộ sao chép nó từng file theo yêu cầu của game; `libil2cpp` được patch để trỏ về đó, và một server cục bộ bằng Python gửi các heartbeat mà client chờ. Khởi động nguội offline → đăng nhập → cốt truyện mở đầu → tạo nhân vật → màn hình chính → chương đầu, đã kiểm chứng trên giả lập. Giờ server đã nằm trong gói cài đặt, một bài kiểm thử phía server đi qua cả 790 màn, và cả 18 màn đặc biệt đã được vượt qua trên giả lập (kết nối tới cùng server đó chạy trên PC). Vẫn đang làm.
 - **Trường hợp R — Cocos2d-x + LuaJIT, sưu tầm quái vật**: server loopback Lua trong bộ nhớ, không có `INTERNET`; 58 tính năng chuẩn, 368 phụ thuộc đã truy vết, 12,331 phép kiểm tra hồi quy Lua; hai lần khởi động nguội trên giả lập bị ngắt mạng hoàn toàn đều đạt.
 - **Trường hợp S — Cocos2d-x 3.11 + LuaJIT 2.0.3, sưu tầm sinh vật**: phần chiến đấu giữ nguyên C++ gốc: 201 mục trong danh sách kiểm, 138 mục được thử trên thiết bị kèm đối chiếu sau khi khởi động lại; cả bản đầu lẫn bản cuối đều được hồi sinh.
 - **Trường hợp T — Adobe AIR + AS3, ấp quái vật và nông trại**: file SWF chính được ngụy trang thành file `.app`; chặn một điểm vào gửi duy nhất, server AS3 trong gói, lưu atomic trong Local Store, extension native được thay bằng stub cục bộ; ba vòng nghiệm thu trên thiết bị.
 - **Trường hợp U — Cocos2d-x 3.6 + LuaJIT 2.0.3, triệu hồi và sưu tầm**: giữ nguyên phần chiến đấu gốc, server cục bộ thuần Lua; trong 138 module, 50 module được đối chiếu trên thiết bị và 82 module được chốt bằng test trên host.
 - **Trường hợp V — Unity 4.6 Mono + uLua**: phần chiến đấu C# gốc (13,456 method) không bị động tới; 16,048 phép kiểm tra trên host đều xanh, chương 1–2 (14 màn) qua được trên giả lập ARM và x86, dữ liệu lưu được chuyển qua khi nâng cấp.
 - **Trường hợp W — Unity 2018 IL2CPP + xLua, RPG thẻ bài**: giữ nguyên UI và hiệu ứng chiến đấu gốc, server Lua trong gói và sổ cái cục bộ; 554/554 bản ghi được đối chiếu, không có kết nối đi ra nào trong 1,264 mẫu mạng.
+- **Trường hợp X — RPG Cocos Creator 3, trận đấu do server tính, bắt đầu tám tuần trước khi đóng cửa**: trước tiên ghi lại dữ liệu bằng tài khoản của chính người chơi, sau đó làm lại server để ai cũng có thể tạo nhân vật mới và chơi từ đầu; trong gói không có dữ liệu nào của tài khoản đã ghi. Quy tắc đối chiêu được đối chiếu với 396 hành động ghi lại từ 23 trận thật. Đã nghiệm thu trên giả lập khi ngắt mạng; chưa phát hành.
+- **Trường hợp Y — engine NeoX với script Python, đấu thẻ bài** (chỉ có demo offline, đang tạm dừng): khoảng 47,000 file script được đưa về mã nguồn; trận đấu vốn đã chạy trên điện thoại nên phần việc nằm ở phía server. Đăng nhập giả → cảnh chính → đấu tay đôi và lớp học → màn cốt truyện đầu tiên được tính kết quả và lưu, trên giả lập. Chỉ mô tả phương pháp, vì các game khác dùng engine này vẫn đang hoạt động.
 
 Một game nữa bị bỏ sau nửa ngày: bản thân game được tải về sau lần mở đầu tiên, và bản tải đó biến mất cùng máy chủ.
 
-Các trường hợp A–D và G được viết thành case study đầy đủ (đã ẩn danh) trong [`references/`](../skills/offline-game-revival/references). Các trường hợp E và F được gộp vào các file tham khảo, còn các trường hợp H–P được gộp vào các trang lộ trình theo engine (`route-*.md`), quy trình khởi động / theo lô / QA và sổ ghi lỗi.
+Các trường hợp A–D, G, Q, X và Y được viết thành case study đầy đủ (đã ẩn danh) trong [`references/`](../skills/offline-game-revival/references). Các trường hợp E và F được gộp vào các file tham khảo, còn các trường hợp H–P được gộp vào các trang lộ trình theo engine (`route-*.md`), quy trình khởi động / theo lô / QA và sổ ghi lỗi.
 
 ## 🚀 Cài đặt
 
@@ -155,6 +157,10 @@ Bạn đã hồi sinh một game bằng skill này? Gặp phải một cái bẫ
 Nếu dự án này đã cứu một tựa game bạn yêu thích, một ⭐ sẽ giúp những người chơi khác tìm thấy nó.
 
 Cách tham gia (issue, pull request, trở thành người cùng duy trì): xem [CONTRIBUTING.md](../CONTRIBUTING.md).
+
+## 💚 Người ủng hộ
+
+Cảm ơn tất cả những ai đã ủng hộ SWLab trên Afdian (爱发电). Tên của các bạn có trong [trang cảm ơn](SUPPORTERS.md).
 
 ## ⭐ Lịch sử sao
 
